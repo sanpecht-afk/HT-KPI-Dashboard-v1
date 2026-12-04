@@ -850,8 +850,8 @@ function pct1(n){ return Math.round((n||0)*10)/10; }
 
 /* ---------- header meta ---------- */
 document.getElementById('reportMeta').textContent =
-  `Report ${DATA.meta.report_no} · ${DATA.meta.date_from} – ${DATA.meta.date_to} · ${DATA.meta.unique_vehicles} ทะเบียน · ${DATA.meta.unique_tickets} เที่ยวขนส่ง(ใบรายการ)`;
-document.getElementById('dateRangeNote').textContent = `${DATA.meta.date_from} – ${DATA.meta.date_to}`;
+  `Report ${DATA.meta.report_no} · ${fileRangeText()} · ${DATA.meta.unique_vehicles} ทะเบียน · ${DATA.meta.unique_tickets} เที่ยวขนส่ง(ใบรายการ)`;
+document.getElementById('dateRangeNote').textContent = `${fileRangeText()}`;
 document.getElementById('rawRowsNote').textContent = fmt(DATA.meta.total_rows_raw);
 document.getElementById('dedupRowsNote').textContent = fmt(DATA.meta.total_rows_dedup);
 document.getElementById('fsLogo').src = document.getElementById('brandLogoImg').src;
@@ -1560,15 +1560,15 @@ function applyNewTripData(newData, fileName, opts){
   renderPeriodBar(); if(typeof updateDaySelUI==='function') updateDaySelUI();
 
   document.getElementById('reportMeta').textContent =
-    `Report ${DATA.meta.report_no} · ${DATA.meta.date_from} – ${DATA.meta.date_to} · ${DATA.meta.unique_vehicles} ทะเบียน · ${DATA.meta.unique_tickets} เที่ยวขนส่ง(ใบรายการ)`;
-  document.getElementById('dateRangeNote').textContent = `${DATA.meta.date_from} – ${DATA.meta.date_to}`;
+    `Report ${DATA.meta.report_no} · ${fileRangeText()} · ${DATA.meta.unique_vehicles} ทะเบียน · ${DATA.meta.unique_tickets} เที่ยวขนส่ง(ใบรายการ)`;
+  document.getElementById('dateRangeNote').textContent = `${fileRangeText()}`;
   document.getElementById('rawRowsNote').textContent = fmt(DATA.meta.total_rows_raw);
   document.getElementById('dedupRowsNote').textContent = fmt(DATA.meta.total_rows_dedup);
   document.getElementById('gpsRowsNote').textContent = fmt(DATA.meta.total_rows_gps);
   document.getElementById('dayDefNote').textContent = DATA.meta.day_definition;
 
   const exclNote = DATA.meta.total_rows_route_excluded ? `\n• ตัดออกตามรายการเส้นทางยกเว้น: ${fmt(DATA.meta.total_rows_route_excluded)} แถว (${DATA.route_exclusion?DATA.route_exclusion.excluded_codes.length:0} รหัสเส้นทาง)` : '';
-  if(!(opts&&opts.silent)) alert(`✅ อัพโหลดไฟล์ "${fileName}" สำเร็จ!\n\nประมวลผลข้อมูลใหม่ทั้งหมดเรียบร้อยแล้ว:\n• ${fmt(DATA.meta.total_rows_dedup)} แถว (ทะเบียน ${fmt(DATA.meta.unique_vehicles)} คัน · เที่ยวขนส่ง ${fmt(DATA.meta.unique_tickets)} ใบรายการ)${exclNote}\n• ช่วงวันที่: ${DATA.meta.date_from} – ${DATA.meta.date_to}\n\nข้อมูลในทุกชีท (Overview, ภาพรวม AB/CC, แนวโน้มรายวัน, ประเภทรถ, ค่าปรับ, สรุปรายทะเบียน, ประสิทธิภาพเจ้าของรถ) อัพเดทตามไฟล์ใหม่แล้ว`);
+  if(!(opts&&opts.silent)) alert(`✅ อัพโหลดไฟล์ "${fileName}" สำเร็จ!\n\nประมวลผลข้อมูลใหม่ทั้งหมดเรียบร้อยแล้ว:\n• ${fmt(DATA.meta.total_rows_dedup)} แถว (ทะเบียน ${fmt(DATA.meta.unique_vehicles)} คัน · เที่ยวขนส่ง ${fmt(DATA.meta.unique_tickets)} ใบรายการ)${exclNote}\n• ช่วงวันที่: ${fileRangeText()}\n\nข้อมูลในทุกชีท (Overview, ภาพรวม AB/CC, แนวโน้มรายวัน, ประเภทรถ, ค่าปรับ, สรุปรายทะเบียน, ประสิทธิภาพเจ้าของรถ) อัพเดทตามไฟล์ใหม่แล้ว`);
 }
 
 document.getElementById('uploadTripInput').addEventListener('change', function(e){
@@ -3348,7 +3348,7 @@ function buildSummaryTab(){
   <p class="section-desc">สรุปสาระสำคัญจากทั้ง 6 หัวข้อ (ชีท 2–7) ในหน้าเดียว ด้วยกราฟหลากรูปแบบ พร้อมบทวิเคราะห์สั้นทุกหัวข้อ สำหรับนำเสนอผู้บริหาร</p>
   <div class="nodata-note">📅 <b>${DATA.meta.day_definition}</b></div>
   <div class="kpi-grid">
-    <div class="kpi-card accent clickable" onclick="switchTab('vehicle')" title="คลิกดูรายละเอียดรายทะเบียน"><div class="eyebrow">เที่ยววิ่งทั้งหมด 🔍</div><div class="value num">${fmt(ov.ALL.total)}</div><div class="sub">${DATA.meta.date_from} – ${DATA.meta.date_to} · คลิกดูรายละเอียด</div></div>
+    <div class="kpi-card accent clickable" onclick="switchTab('vehicle')" title="คลิกดูรายละเอียดรายทะเบียน"><div class="eyebrow">เที่ยววิ่งทั้งหมด 🔍</div><div class="value num">${fmt(ov.ALL.total)}</div><div class="sub">${fileRangeText()} · คลิกดูรายละเอียด</div></div>
     <div class="kpi-card ontime clickable" onclick="switchTab('trend')" title="คลิกดูแนวโน้มรายวัน"><div class="eyebrow">%On Time 🔍</div><div class="value num">${ov.ALL.pct_ontime}%</div><div class="sub">คลิกดูแนวโน้มรายวัน</div></div>
     <div class="kpi-card delay clickable" onclick="switchTab('overview')" title="คลิกดูรายละเอียด AB/CC"><div class="eyebrow">%Delay 🔍</div><div class="value num">${ov.ALL.pct_delay}%</div><div class="sub">คลิกดูภาพรวม AB/CC</div></div>
     <div class="kpi-card delay clickable" onclick="switchTab('penalty')" title="คลิกดูรายละเอียดค่าปรับ"><div class="eyebrow">ค่าปรับรวม 🔍</div><div class="value num">${fmt(DATA.penalty_summary.total_fine)}</div><div class="sub">บาท (${DATA.penalty_summary.vehicles_fined} ทะเบียน) · คลิกดูรายละเอียด</div></div>
@@ -3413,7 +3413,7 @@ function buildSummaryTab(){
       <li>อัตราการวิ่งรถตรงเวลาโดยรวมอยู่ที่ <b>${ov.ALL.pct_ontime}%</b> ต่ำกว่าเกณฑ์ที่ควรควบคุม (แนะนำ &gt;80%) ควรทบทวนเวลามาตรฐานและเส้นทางที่ล่าช้าซ้ำซาก</li>
       <li>ภาคที่มีปัญหาความล่าช้าสูงสุดคือ <b>${DATA.region_problem_from[0].region}</b> (ต้นทาง) และ <b>${DATA.region_problem_to[0].region}</b> (ปลายทาง)</li>
       <li>ชนิดรถที่ควรเฝ้าระวังคือ <b>${DATA.vehicle_type_ranking[0].type}</b> ซึ่งมี %Delay สูงสุด</li>
-      <li>มูลค่าค่าปรับสะสมจากความล่าช้ารวม <b>${fmt(DATA.penalty_summary.total_fine)} บาท</b> จาก ${DATA.penalty_summary.vehicles_fined} ทะเบียน ในช่วง ${DATA.meta.date_from}–${DATA.meta.date_to}</li>
+      <li>มูลค่าค่าปรับสะสมจากความล่าช้ารวม <b>${fmt(DATA.penalty_summary.total_fine)} บาท</b> จาก ${DATA.penalty_summary.vehicles_fined} ทะเบียน ในช่วง ${fileRangeText()}</li>
       <li>พบเที่ยววิ่งที่ <b>ไม่มีข้อมูล GPS (No Data)</b> สูงถึง <b>${ov.ALL.pct_nodata}%</b> (${fmt(ov.ALL.nodata)} เที่ยว) ซึ่งไม่ถูกนำไปคำนวณ KPI — ควรตรวจสอบอุปกรณ์ GPS ให้ครบถ้วนเพื่อความแม่นยำของรายงานรอบถัดไป</li>
     </ul>
   </div>
@@ -3458,7 +3458,7 @@ function refreshSummaryKPI(){
   }
   const el = document.querySelector('#tab-summary .kpi-grid');
   if(el) el.innerHTML = `
-    <div class="kpi-card accent clickable" onclick="switchTab('vehicle')" title="คลิกดูรายละเอียดรายทะเบียน"><div class="eyebrow">เที่ยววิ่งทั้งหมด${groupNote} 🔍</div><div class="value num">${fmt(stat.total)}</div><div class="sub">${DATA.meta.date_from} – ${DATA.meta.date_to} · คลิกดูรายละเอียด</div></div>
+    <div class="kpi-card accent clickable" onclick="switchTab('vehicle')" title="คลิกดูรายละเอียดรายทะเบียน"><div class="eyebrow">เที่ยววิ่งทั้งหมด${groupNote} 🔍</div><div class="value num">${fmt(stat.total)}</div><div class="sub">${fileRangeText()} · คลิกดูรายละเอียด</div></div>
     <div class="kpi-card ontime clickable" onclick="switchTab('trend')" title="คลิกดูแนวโน้มรายวัน"><div class="eyebrow">%On Time${groupNote} 🔍</div><div class="value num">${stat.pct_ontime}%</div><div class="sub">คลิกดูแนวโน้มรายวัน</div></div>
     <div class="kpi-card delay clickable" onclick="switchTab('overview')" title="คลิกดูรายละเอียด AB/CC"><div class="eyebrow">%Delay${groupNote} 🔍</div><div class="value num">${stat.pct_delay}%</div><div class="sub">คลิกดูภาพรวม AB/CC</div></div>
     <div class="kpi-card delay clickable" onclick="switchTab('penalty')" title="คลิกดูรายละเอียดค่าปรับ"><div class="eyebrow">ค่าปรับรวม${groupNote} 🔍</div><div class="value num">${fmt(fineTotal)}</div><div class="sub">บาท (${fineVehicles} ทะเบียน) · คลิกดูรายละเอียด</div></div>
@@ -3835,6 +3835,17 @@ function isExcludedRow(r){
   const c=r.routeCode; if(c!=null && c!=='') return EXCLUDED_ROUTE_CODES.has(String(c));
   const ns=exclNameSet(); return !!(ns.size && r.routeName && ns.has(String(r.routeName).trim().replace(/\s+/g,' ')));
 }
+var __frCache=null;
+function fileRangeInfo(){
+  if(!LAST_PARSED_LEGS||!LAST_PARSED_LEGS.length) return {from:DATA.meta.date_from,to:DATA.meta.date_to,days:'',isoFrom:'',isoTo:''};
+  if(__frCache && __frCache.ref===LAST_PARSED_LEGS && __frCache.n===LAST_PARSED_LEGS.length) return __frCache;
+  let mn=null, mx=null;   // ช่วงวันที่ของไฟล์ที่อัปโหลด: วันที่ปฏิทินของทุกแถว (รวมเส้นทางยกเว้น/เสาร์-อาทิตย์)
+  LAST_PARSED_LEGS.forEach(r=>{ const s=r.calDateStr||r.opDateStr; if(!s) return; let iso; try{ iso=thaiToISO(s); }catch(e){ return; }
+    if(!/^\d{4}-\d\d-\d\d$/.test(iso)) return; if(mn===null||iso<mn) mn=iso; if(mx===null||iso>mx) mx=iso; });
+  if(!mn) return {from:DATA.meta.date_from,to:DATA.meta.date_to,days:'',isoFrom:'',isoTo:''};
+  return (__frCache={ref:LAST_PARSED_LEGS, n:LAST_PARSED_LEGS.length, from:isoToThai(mn), to:isoToThai(mx), isoFrom:mn, isoTo:mx, days:Math.round((new Date(mx+'T00:00:00Z')-new Date(mn+'T00:00:00Z'))/864e5)+1});
+}
+function fileRangeText(){ const f=fileRangeInfo(); return f.from+' – '+f.to; }
 function isWeekdayRow(r){ if(!r.opDateStr) return true; const iso=r._iso||(r._iso=thaiToISO(r.opDateStr)), d=new Date(iso+'T00:00:00Z').getUTCDay(); return d!==0&&d!==6; }
 function dayKeep(r){ return DAY_FILTER!=='wd' || isWeekdayRow(r); }
 function includedLegs(){ return LAST_PARSED_LEGS.filter(r=>!(isExcludedRow(r)) && dayKeep(r)); }
@@ -3885,7 +3896,7 @@ function renderPeriodBar(){
   el.innerHTML = `
     <div class="pb-label">📊 มุมมองวิเคราะห์<small>เลือกแล้วทุกหัวข้อ (1–7) คำนวณใหม่ตามช่วงนี้</small></div>
     <div class="pb-cards">
-      ${card('cum','ประสิทธิภาพสะสม',`ตั้งแต่ ${f[0]} ถึง ${f[f.length-1]} · ${f.length} วัน`,st.cum,false)}
+      ${card('cum','ประสิทธิภาพสะสม',`ตั้งแต่ ${fileRangeInfo().from} ถึง ${fileRangeInfo().to} · ${fileRangeInfo().days} วัน${DAY_FILTER==='wd'?' (ประมวลผล '+f.length+' วันทำงาน จ-ศ)':''}`,st.cum,false)}
       ${card('daily','ประสิทธิภาพรายวัน',`ล่าสุด ${ld.length>1?ld[0]+' – '+ld[ld.length-1]:ld[0]} · ${ld.length} วัน (วันล่าสุดย้อนหลัง 1 วัน)`,st.daily,true)}
     </div>`;
   const _ov = document.getElementById('tab-summary'); el.style.display = (_ov && _ov.classList.contains('active')) ? '' : 'none';
@@ -4040,7 +4051,7 @@ function buildCompareTab(){
   sec.innerHTML=`
     <div class="cmp-head"><h2 class="section-title"><span class="badge">8</span> เปรียบเทียบตามช่วงเวลาที่เลือก</h2>
       <button id="cmpCaptureBtn" class="cmp-capture no-capture" type="button">📷 Capture JPG</button></div>
-    <p class="section-desc">เลือกประเภทรถ กรอกช่วงวันที่ 2 ช่วง แล้วกด “ประมวลผล” ระบบจะเทียบเที่ยววิ่ง ประสิทธิภาพ On Time/Delay เวลาเฉลี่ยที่ Delay ค่าปรับ No Data และเส้นทางที่ไม่นำมาคำนวณ (ข้อมูลมีตั้งแต่ ${isoToThai(min)} ถึง ${isoToThai(max)})</p>
+    <p class="section-desc">เลือกประเภทรถ กรอกช่วงวันที่ 2 ช่วง แล้วกด “ประมวลผล” ระบบจะเทียบเที่ยววิ่ง ประสิทธิภาพ On Time/Delay เวลาเฉลี่ยที่ Delay ค่าปรับ No Data และเส้นทางที่ไม่นำมาคำนวณ (ข้อมูลในไฟล์ ${fileRangeText()} · เลือกช่วงตามวันปฏิบัติงาน 12:00–12:00)</p>
     <div class="panel cmp-controls">
       <div class="cmp-row"><label class="cmp-lab">ประเภทรถ</label>
         <div class="cmp-seg">${['ALL','AB','CC'].map(g=>`<button type="button" data-g="${g}" class="${CMP.group===g?'on':''}">${g==='ALL'?'ทุกประเภทรถ AB+CC':'เฉพาะ '+g}</button>`).join('')}</div></div>
@@ -4234,7 +4245,7 @@ function buildExecTab(refreshOnly){
   if(!refreshOnly||!EXEC_STAMP) EXEC_STAMP=new Date().toLocaleString('th-TH');
   const st=getPeriodStats(), inc=includedLegs(), days=st.days, ld=st.latestDays, cum=st.cum, dly=st.daily;
   const AB=execGrpStats(inc.filter(r=>r.veh_group==='AB')), CC=execGrpStats(inc.filter(r=>r.veh_group==='CC')), ALL=execGrpStats(inc);
-  const f1=days[0], f2=days[days.length-1];
+  const fr0=fileRangeInfo(), f1=fr0.from, f2=fr0.to, dayTxt=fr0.days+' วัน'+(DAY_FILTER==='wd'?' (ใช้ '+days.length+' วันทำงาน)':'');
   /* --- 3) สรุปสำหรับผู้บริหาร --- */
   const regFrom=execGroup(inc,r=>r.regionFrom).filter(x=>x.k!=='-').sort((a,b)=>b.dl-a.dl)[0];
   const regTo=execGroup(inc,r=>r.regionTo).filter(x=>x.k!=='-').sort((a,b)=>b.dl-a.dl)[0];
@@ -4273,11 +4284,11 @@ function buildExecTab(refreshOnly){
   sec.innerHTML=`
   <div class="ex-hero">
     <div><div class="ex-kicker">EXECUTIVE SUMMARY</div><h2>สรุปผลผู้บริหาร — KPI เวลาวิ่งรถ HT</h2>
-      <div class="ex-meta">ข้อมูล ${f1} – ${f2} · ${fmt(days.length)} วัน · ${fmt(cum.total)} เที่ยว · ${fmt(new Set(inc.map(r=>r.plate)).size)} ทะเบียน · ประมวลผลล่าสุด ${fineEsc(EXEC_STAMP)}${DAY_FILTER==='wd'?' · เฉพาะวันจันทร์–ศุกร์ (ตัด ส–อา)':''}${FINE_UPLOAD.active?' · ค่าปรับสุทธิหลังหักขอยกเว้น':''}</div></div>
+      <div class="ex-meta">ข้อมูล ${f1} – ${f2} · ${dayTxt} · ${fmt(cum.total)} เที่ยว · ${fmt(new Set(inc.map(r=>r.plate)).size)} ทะเบียน · ประมวลผลล่าสุด ${fineEsc(EXEC_STAMP)}${DAY_FILTER==='wd'?' · เฉพาะวันจันทร์–ศุกร์ (ตัด ส–อา)':''}${FINE_UPLOAD.active?' · ค่าปรับสุทธิหลังหักขอยกเว้น':''}</div></div>
     <button id="execCaptureBtn" class="cmp-capture no-capture" type="button">📷 Caption JPG (4K)</button>
   </div>
   <div class="ex-sec"><h3><span class="ex-num">1</span>ภาพรวมประสิทธิภาพสะสม · ประสิทธิภาพรายวัน</h3>
-    <div class="pb-cards">${execPeriodCard('ประสิทธิภาพสะสม',`ตั้งแต่ ${f1} ถึง ${f2} · ${days.length} วัน`,cum,null,true)}${execPeriodCard('ประสิทธิภาพรายวัน',`ล่าสุด ${ld.length>1?ld[0]+' – '+ld[ld.length-1]:ld[0]} · ${ld.length} วัน (วันล่าสุดย้อนหลัง 1 วัน)`,dly,cum,false)}</div></div>
+    <div class="pb-cards">${execPeriodCard('ประสิทธิภาพสะสม',`ตั้งแต่ ${f1} ถึง ${f2} · ${dayTxt}`,cum,null,true)}${execPeriodCard('ประสิทธิภาพรายวัน',`ล่าสุด ${ld.length>1?ld[0]+' – '+ld[ld.length-1]:ld[0]} · ${ld.length} วัน (วันล่าสุดย้อนหลัง 1 วัน)`,dly,cum,false)}</div></div>
   <div class="ex-sec"><h3><span class="ex-num">2</span>แนวโน้มรายวัน — กราฟเส้น</h3><div class="panel"><div class="chart-wrap" style="height:340px;"><canvas id="exChTrend"></canvas></div></div></div>
   <div class="ex-sec"><h3><span class="ex-num">3</span>สรุปสำหรับผู้บริหาร</h3><div class="ex-ins"><ul>${ins.map(s=>`<li>${s}</li>`).join('')}</ul></div></div>
   <div class="ex-sec"><h3><span class="ex-num">4</span>สรุปภาพรวมวิเคราะห์แยกประเภทรถ AB / CC</h3>
