@@ -665,24 +665,20 @@ function classifyByDiff(diffMin){
 }
 /* ค่าปรับมีผลครั้งเดียวต่อทะเบียนต่อวัน (วันปฏิบัติงาน 12:00–12:00): ถ้า Delay หลายเที่ยวในวันเดียวกัน
    ปรับเที่ยวที่ค่าปรับสูงสุดเพียงเที่ยวเดียว เที่ยวอื่นยังเป็น Delay แต่ค่าปรับ = 0 (เก็บยอดตามเกณฑ์ไว้ใน fine_raw) */
+var __ufSig=null, __ufSet=null;
+function universeFines(){
+  const sig=[LAST_PARSED_LEGS, EXCLUDED_ROUTE_CODES, DAY_FILTER, LAST_PARSED_LEGS.length, FINE_UPLOAD.active?(FINE_UPLOAD.uploadedAt+'|'+FINE_UPLOAD.rows.length):'-'];
+  if(__ufSig && __ufSig.every((v,i)=>v===sig[i])) return __ufSet;
+  const uni=includedLegs(), best=new Map(), key=r=>normPlateJS(r.plate)+'|'+(r.opDateStr||'');
+  uni.forEach(r=>{ r.fine_raw=r.result_cat==='Delay'?fineOfJS(r.delay_min):0; r.fine=r.fine_raw; r.fine_sys=r.fine_raw; r.fine_wv=0; r.fine_req=''; r.fine_reqdate='';
+    if(r.fine_raw>0){ const c=best.get(key(r)); if(!c||r.fine_raw>c.fine_raw) best.set(key(r),r); } });
+  uni.forEach(r=>{ if(r.fine_raw>0 && best.get(key(r))!==r) r.fine=0; });   // ปรับครั้งเดียวต่อทะเบียนต่อวัน
+  if(FINE_UPLOAD.active) applyUploadedFines(uni); else uni.forEach(r=>{ r.fine_sys=r.fine; });
+  __ufSig=sig; __ufSet=new Set(uni); return __ufSet;
+}
 function applyOncePerDayFine(rows){
-  const best = new Map();
-  rows.forEach(r=>{
-    r.fine_raw = r.result_cat==='Delay' ? fineOfJS(r.delay_min) : 0;
-    r.fine = r.fine_raw;
-    if(r.fine_raw>0){
-      const k = normPlateJS(r.plate)+'|'+(r.opDateStr||'');
-      const cur = best.get(k);
-      if(!cur || r.fine_raw>cur.fine_raw) best.set(k, r);
-    }
-  });
-  rows.forEach(r=>{
-    if(r.fine_raw>0){
-      const k = normPlateJS(r.plate)+'|'+(r.opDateStr||'');
-      if(best.get(k)!==r) r.fine = 0;
-    }
-  });
-  if(FINE_UPLOAD.active) applyUploadedFines(rows);
+  const U=universeFines();
+  rows.forEach(r=>{ if(!U.has(r)){ r.fine_raw=r.result_cat==='Delay'?fineOfJS(r.delay_min):0; r.fine=0; r.fine_sys=0; r.fine_wv=0; r.fine_req=''; r.fine_reqdate=''; } });
 }
 function applyNewLogicToLegs(rows){
   rows.forEach(r=>{
@@ -3889,7 +3885,12 @@ function fileRangeInfo(){
   return (__frCache={ref:LAST_PARSED_LEGS, n:LAST_PARSED_LEGS.length, from:isoToThai(mn), to:isoToThai(mx), isoFrom:mn, isoTo:mx, days:Math.round((new Date(mx+'T00:00:00Z')-new Date(mn+'T00:00:00Z'))/864e5)+1});
 }
 function fileRangeText(){ const f=fileRangeInfo(); return f.from+' – '+f.to; }
-function isWeekdayRow(r){ if(!r.opDateStr) return true; const iso=r._iso||(r._iso=thaiToISO(r.opDateStr)), d=new Date(iso+'T00:00:00Z').getUTCDay(); return d!==0&&d!==6; }
+function fileDateISO(r){
+  if(r._fd!==undefined) return r._fd;
+  const s=r.calDateStr||r.opDateStr; let v=''; if(s){ try{ v=thaiToISO(s); }catch(e){ v=''; } if(!/^\d{4}-\d\d-\d\d$/.test(v)) v=''; }
+  return (r._fd=v);
+}
+function isWeekdayRow(r){ const iso=fileDateISO(r); if(!iso) return true; const d=new Date(iso+'T00:00:00Z').getUTCDay(); return d!==0&&d!==6; }
 function dayKeep(r){ return DAY_FILTER!=='wd' || isWeekdayRow(r); }
 function includedLegs(){ return LAST_PARSED_LEGS.filter(r=>!(isExcludedRow(r)) && dayKeep(r)); }
 function legStats(rows){
@@ -3904,16 +3905,16 @@ function getPeriodStats(){
   if(ps && ps.ref===LAST_PARSED_LEGS && ps.n===LAST_PARSED_LEGS.length && ps.exset===EXCLUDED_ROUTE_CODES && ps.day===DAY_FILTER) return ps;
   const inc = includedLegs();
   const days = Array.from(new Set(inc.map(r=>r.opDateStr).filter(Boolean))).sort((a,b)=>parseThaiDMY(a).localeCompare(parseThaiDMY(b)));
-  const latest = new Set(days.slice(-2));
-  const cum = legStats(inc), daily = legStats(inc.filter(r=>latest.has(r.opDateStr)));
-  return (__periodStats = {ref:LAST_PARSED_LEGS, n:LAST_PARSED_LEGS.length, exset:EXCLUDED_ROUTE_CODES, day:DAY_FILTER, days, latestDays:days.slice(-2), cum, daily});
+  const fdays = Array.from(new Set(inc.map(fileDateISO).filter(Boolean))).sort(), latestISO = fdays.slice(-2), ls = new Set(latestISO);
+  const cum = legStats(inc), daily = legStats(inc.filter(r=>ls.has(fileDateISO(r))));
+  return (__periodStats = {ref:LAST_PARSED_LEGS, n:LAST_PARSED_LEGS.length, exset:EXCLUDED_ROUTE_CODES, day:DAY_FILTER, days, fdays, latestISO, latestDays:latestISO.map(isoToThai), cum, daily});
 }
 function applyPeriodMode(mode, force){
   if((!force && mode===PERIOD_MODE) || !LAST_PARSED_LEGS) return;
   const st = getPeriodStats();
   const keepRE = {source_file:(DATA.route_exclusion||{}).source_file, excluded_routes_detail:(DATA.route_exclusion||{}).excluded_routes_detail};
   let inc = includedLegs(), exc = LAST_PARSED_LEGS.filter(r=>isExcludedRow(r) && dayKeep(r));
-  if(mode==='daily'){ const ds=new Set(st.latestDays); inc=inc.filter(r=>ds.has(r.opDateStr)); exc=exc.filter(r=>ds.has(r.opDateStr)); }
+  if(mode==='daily'){ const ds=new Set(st.latestISO); inc=inc.filter(r=>ds.has(fileDateISO(r))); exc=exc.filter(r=>ds.has(fileDateISO(r))); }
   const nd = buildAggregatesFromLegs(inc, LAST_PARSED_META.rawRowCount, LAST_PARSED_META.fileName, exc);
   if(nd.route_exclusion){ nd.route_exclusion.source_file=keepRE.source_file; nd.route_exclusion.excluded_routes_detail=keepRE.excluded_routes_detail; }
   PERIOD_MODE = mode;
@@ -3939,8 +3940,8 @@ function renderPeriodBar(){
   el.innerHTML = `
     <div class="pb-label">📊 มุมมองวิเคราะห์<small>เลือกแล้วทุกหัวข้อ (1–7) คำนวณใหม่ตามช่วงนี้</small></div>
     <div class="pb-cards">
-      ${card('cum','ประสิทธิภาพสะสม',`ตั้งแต่ ${fileRangeInfo().from} ถึง ${fileRangeInfo().to} · ${fileRangeInfo().days} วัน${DAY_FILTER==='wd'?' (ประมวลผล '+f.length+' วันทำงาน จ-ศ)':''}`,st.cum,false)}
-      ${card('daily','ประสิทธิภาพรายวัน',`ล่าสุด ${ld.length>1?ld[0]+' – '+ld[ld.length-1]:ld[0]} · ${ld.length} วัน (วันล่าสุดย้อนหลัง 1 วัน)`,st.daily,true)}
+      ${card('cum','ประสิทธิภาพสะสม',`วันแรก–วันสุดท้ายของข้อมูล ${fileRangeInfo().from} – ${fileRangeInfo().to} · ${fileRangeInfo().days} วัน${DAY_FILTER==='wd'?'<br>ประมวลผลเฉพาะ จ-ศ '+st.fdays.length+' วัน ('+isoToThai(st.fdays[0])+' – '+isoToThai(st.fdays[st.fdays.length-1])+')':''}`,st.cum,false)}
+      ${card('daily','ประสิทธิภาพรายวัน (ล่าสุด)',`วันล่าสุดของข้อมูล ${ld.length>1?ld[0]+' – '+ld[ld.length-1]:ld[0]} · ${ld.length} วัน${DAY_FILTER==='wd'?'<br>(วันทำงาน จ-ศ ล่าสุด · ข้อมูลในไฟล์ถึง '+fileRangeInfo().to+')':''}`,st.daily,true)}
     </div>`;
   const _ov = document.getElementById('tab-summary'); el.style.display = (_ov && _ov.classList.contains('active')) ? '' : 'none';
 }
@@ -4302,7 +4303,7 @@ function buildExecTab(refreshOnly){
   if(!LAST_PARSED_LEGS||!LAST_PARSED_LEGS.length) return;
   if(!refreshOnly||!EXEC_STAMP) EXEC_STAMP=new Date().toLocaleString('th-TH');
   const st=getPeriodStats(), inc=includedLegs(), days=st.days, ld=st.latestDays, cum=st.cum, dly=st.daily, fr0=fileRangeInfo();
-  const dayTxt=fr0.days+' วัน'+(DAY_FILTER==='wd'?' (ใช้ '+days.length+' วันทำงาน จ-ศ)':'');
+  const dayTxt=fr0.days+' วัน'+(DAY_FILTER==='wd'?' (ใช้ '+st.fdays.length+' วันทำงาน จ-ศ)':'');
   const exclN=LAST_PARSED_LEGS.filter(r=>isExcludedRow(r)&&dayKeep(r)).length;
   const AB=execGrpStats(inc.filter(r=>r.veh_group==='AB')), CC=execGrpStats(inc.filter(r=>r.veh_group==='CC')), ALL=execGrpStats(inc);
   const plates=xdAgg(inc,r=>r.plate), nPlates=plates.length, platesFined=plates.filter(p=>p.fine>0).length;
@@ -4320,7 +4321,7 @@ function buildExecTab(refreshOnly){
   /* ---- ภาพรวม (หัวข้อ 1) ---- */
   const tiles=`<div class="xd-tiles">${xdTile('📋','เที่ยววิ่งทั้งหมด',fmt(cum.total),'เที่ยว','b')}${xdTile('✅','%On Time',fmt1(cum.pctOn)+'%','จาก '+fmt(cum.ontime+cum.delay)+' เที่ยวมี GPS','g',`เป้าหมาย ≥ ${XD_TARGET}%`)}${xdTile('⏱','%Delay',fmt1(cum.pctDelay)+'%',fmt(cum.delay)+' เที่ยว','r')}${xdTile('💰','ค่าปรับสุทธิ',fmt(cum.fine),'บาท · '+fmt(platesFined)+' ทะเบียน','y')}${xdTile('📡','No Data (ไม่มี GPS)',fmt(cum.nodata),fmt1(cum.total?cum.nodata/cum.total*100:0)+'% ของเที่ยว','n')}${xdTile('🚫','เส้นทางยกเว้น',fmt(exclN),'เที่ยว ไม่นำมาคำนวณ','n')}</div>`;
   const pcard=(t,sub,s,cmp)=>`<div class="xd-pc"><b>${t}</b><small>${sub}</small><div class="xd-pg"><div><span>เที่ยว</span><b>${fmt(s.total)}</b></div><div><span>%On Time</span><b class="g">${fmt1(s.pctOn)}%</b>${cmp?xdArrow(s.pctOn,cum.pctOn,'up'):''}</div><div><span>%Delay</span><b class="r">${fmt1(s.pctDelay)}%</b>${cmp?xdArrow(s.pctDelay,cum.pctDelay,'down'):''}</div><div><span>ค่าปรับ</span><b>${fmt(s.fine)}</b></div></div></div>`;
-  const periods=`<div class="xd-pcs">${pcard('ประสิทธิภาพสะสม',`${fr0.from} – ${fr0.to} · ${dayTxt}`,cum,false)}${pcard('ประสิทธิภาพรายวัน',`ล่าสุด ${ld.length>1?ld[0]+' – '+ld[ld.length-1]:ld[0]} · ${ld.length} วัน`,dly,true)}</div>`;
+  const periods=`<div class="xd-pcs">${pcard('ประสิทธิภาพสะสม',`วันแรก–วันสุดท้าย ${fr0.from} – ${fr0.to} · ${dayTxt}`,cum,false)}${pcard('ประสิทธิภาพรายวัน (ล่าสุด)',`วันล่าสุดของข้อมูล ${ld.length>1?ld[0]+' – '+ld[ld.length-1]:ld[0]} · ${ld.length} วัน`,dly,true)}</div>`;
   /* ---- AB / CC (หัวข้อ 2) ---- */
   const grow=(n,s,c)=>`<tr><td><span class="xd-pill ${c}">${n}</span></td><td>${fmt(s.total)}</td><td>${fmt(s.gps)}</td><td>${fmt(s.ontime)}</td><td>${fmt(s.delay)}</td><td>${fmt(s.nodata)}</td>${xdOn(s.pctOn)}${xdDl(s.pctDelay)}<td>${fmt1(s.avgDelay)}</td></tr>`;
   const tblGrp=xdT(['ประเภท','เที่ยว<br>ทั้งหมด','เที่ยว<br>มี GPS','On Time','Delay','No Data','%On Time','%Delay','ล่าช้าเฉลี่ย<br>(นาที)'],[grow('AB',AB,'ab'),grow('CC',CC,'cc')],['รวม',fmt(ALL.total),fmt(ALL.gps),fmt(ALL.ontime),fmt(ALL.delay),fmt(ALL.nodata),fmt1(ALL.pctOn)+'%',fmt1(ALL.pctDelay)+'%',fmt1(ALL.avgDelay)]);
