@@ -184,6 +184,49 @@ body header.topbar .controls input::placeholder{color:#5A6B86;}
 .content-col .camera-bar .dsb.wd.on{background:linear-gradient(135deg,#1E9E57,#46C57F); color:#fff; border-color:#1E9E57; box-shadow:0 0 0 3px rgba(30,158,87,.25), 0 6px 16px rgba(30,158,87,.4);}
 .content-col .camera-bar .dsb.all.on{background:linear-gradient(135deg,#F08A24,#FFB04D); color:#fff; border-color:#F08A24; box-shadow:0 0 0 3px rgba(240,138,36,.25), 0 6px 16px rgba(240,138,36,.4);}
 .daysel-info{font-size:12px; color:var(--muted); flex-basis:100%; text-align:right;} .daysel-info b{color:var(--ink);}
+/* ===== สรุปผลผู้บริหาร (Dashboard โทนน้ำเงิน) ===== */
+.xd-root{background:linear-gradient(180deg,#E6F0FF 0%,#F5F9FF 60%,#EAF2FF 100%); color:#0B1F44; border-radius:22px; padding:14px; border:1px solid rgba(31,95,214,.25); font-feature-settings:normal;}
+.xd-banner{display:flex; justify-content:space-between; align-items:stretch; gap:14px; flex-wrap:wrap; border-radius:18px; padding:16px 22px; color:#fff; overflow:hidden; background:linear-gradient(100deg,#082A6B 0%,#0B3FA8 55%,#1F63D6 100%); box-shadow:0 10px 26px rgba(8,42,107,.35);}
+.xd-bt{flex:1 1 420px; min-width:300px;} .xd-bt h2{margin:0; font-size:30px; font-weight:900; line-height:1.2; color:#fff;} .xd-bt h2 em{font-style:normal; color:#FFE04A;}
+.xd-bs{margin-top:8px; font-size:14px; color:#D6E6FF; line-height:1.65;}
+.xd-br{display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:flex-end;}
+.xd-badge{background:linear-gradient(135deg,#F4F9FF,#CFE3FF); color:#0A3B9A; padding:10px 22px; border-radius:40px 14px 14px 40px; font-weight:900; font-size:17px; line-height:1.25; box-shadow:inset 0 0 0 2px rgba(255,255,255,.7);} .xd-badge small{font-weight:700; color:#2F5DB5;}
+.xd-truck{width:240px; height:96px; border-radius:14px; background-size:cover; background-position:center 62%; box-shadow:0 6px 16px rgba(0,0,0,.35); border:2px solid rgba(255,255,255,.55);}
+.xd-grid{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:14px; margin-top:14px; align-items:start;}
+.xd-grid .s5{grid-column:span 5;} .xd-grid .s7{grid-column:span 7;} .xd-grid .s6{grid-column:span 6;} .xd-grid .s12{grid-column:span 12;}
+@media (max-width:1100px){ .xd-grid .s5,.xd-grid .s6,.xd-grid .s7{grid-column:span 12;} }
+.xd-p{background:linear-gradient(180deg,#E3EEFF,#F2F7FF); border:1px solid rgba(31,95,214,.28); border-radius:16px; margin-bottom:14px; overflow:hidden; box-shadow:0 4px 12px rgba(11,58,143,.10);}
+.xd-ph{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:9px 14px; color:#fff; background:linear-gradient(95deg,#0A3B9A,#1F63D6); border-bottom:3px solid #FFE04A;} .xd-ph b{font-size:18px; font-weight:900;} .xd-ph small{color:#CFE2FF; font-size:12px; margin-left:auto;}
+.xd-ico{display:inline-flex; width:34px; height:34px; border-radius:11px; align-items:center; justify-content:center; background:rgba(255,255,255,.2); font-size:18px;}
+.xd-pb{padding:12px;} .xd-p.sum .xd-ph{background:linear-gradient(95deg,#9B1C1C,#E04545);}
+.xd-tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;} .xd-tiles.s3{grid-template-columns:repeat(3,1fr); margin-bottom:10px;}
+.xd-tile{border-radius:14px; padding:10px 8px; text-align:center; border:1px solid rgba(0,0,0,.06); background:#DCEBFF;} .xd-tile.g{background:#D9F5E3;} .xd-tile.r{background:#FFDADA;} .xd-tile.y{background:#FFF1BF;} .xd-tile.n{background:#E7ECF4;}
+.xd-ti{font-size:22px; line-height:1.1;} .xd-tl{font-size:12.5px; font-weight:800; color:#27406F; margin-top:2px;} .xd-tv{font-size:27px; font-weight:900; line-height:1.15;} .xd-tile.g .xd-tv{color:#157A3E;} .xd-tile.r .xd-tv{color:#C62828;}
+.xd-tu{font-size:11.5px; color:#3B5283; font-weight:700;} .xd-tn{display:inline-block; margin-top:4px; background:#FFD54A; color:#5A4200; font-size:11px; font-weight:900; padding:2px 10px; border-radius:99px;}
+.xd-pcs{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;} .xd-pc{background:#fff; border:1px solid rgba(31,95,214,.25); border-radius:12px; padding:8px 10px;} .xd-pc>b{display:block; font-size:14px;} .xd-pc small{color:#506590; font-size:11px; display:block; margin-bottom:6px;}
+.xd-pg{display:grid; grid-template-columns:repeat(4,1fr); gap:6px;} .xd-pg span{display:block; font-size:10.5px; color:#59709F;} .xd-pg b{font-size:17px; font-weight:900;} .xd-pg b.g{color:#157A3E;} .xd-pg b.r{color:#C62828;}
+.xd-d{display:block; font-style:normal; font-size:10px; font-weight:800; color:#59709F;} .xd-d.g{color:#157A3E;} .xd-d.r{color:#C62828;}
+.xd-tw{overflow-x:auto;} .xd-t{width:100%; border-collapse:collapse; font-size:13px; background:#fff; border-radius:10px; overflow:hidden;}
+.xd-t th{background:linear-gradient(180deg,#0B3FA8,#082A6B); color:#fff; padding:7px 6px; font-size:12.5px; font-weight:800; text-align:center; line-height:1.3; border:1px solid rgba(255,255,255,.18);}
+.xd-t td{padding:6px 7px; text-align:center; border:1px solid #D5E2F7; color:#0B1F44; font-weight:600;} .xd-t td.l{text-align:left;} .xd-t td small{color:#6A7FA8; font-weight:600;} .xd-t .mono{font-family:ui-monospace,Menlo,monospace;}
+.xd-t tbody tr:nth-child(even) td{background:#F4F8FF;} .xd-t td.ok{background:#CDEFD8!important; color:#13703A; font-weight:900;} .xd-t td.bad{background:#FFD3D3!important; color:#C0262D; font-weight:900;}
+.xd-t tfoot td{background:linear-gradient(180deg,#0B3FA8,#082A6B); color:#FFE04A; font-weight:900; border-color:rgba(255,255,255,.18);}
+.xd-dc.good{color:#13703A; font-weight:800;} .xd-dc.bad{color:#C0262D; font-weight:800;} .xd-dc.flat{color:#506590;} .xd-t td.xd-dc{background:#fff!important; text-align:left; font-size:12px;}
+.xd-pill{display:inline-block; min-width:44px; padding:3px 12px; border-radius:99px; font-weight:900;} .xd-pill.ab{background:#FFE5A8; color:#A8650F;} .xd-pill.cc{border:1.5px solid #E2762B; color:#D9691A; background:#fff;}
+.xd-note{margin-top:8px; background:#fff; border:1.5px dashed rgba(31,95,214,.45); border-radius:10px; padding:8px 12px; font-size:12.5px; line-height:1.6;} .xd-note.sm{font-size:11px; padding:4px 10px;}
+.xd-two{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start;} .xd-two.w{grid-template-columns:7fr 5fr;} @media (max-width:900px){ .xd-two,.xd-two.w,.xd-pcs{grid-template-columns:1fr;} .xd-tiles{grid-template-columns:repeat(2,1fr);} }
+.xd-cv{position:relative; height:280px; background:#fff; border-radius:12px; border:1px solid #D5E2F7; padding:6px;} .xd-cv.tall{height:360px;} .xd-cv.sq{height:300px;}
+.xd-chips{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; font-size:12.5px; font-weight:800;} .xd-chips span{background:#fff; border:1.5px solid #9DB6E6; border-radius:99px; padding:4px 12px;} .xd-chips .c1{border-color:#1F5FD6; color:#1F5FD6;} .xd-chips .c2{border-color:#E2762B; color:#D9691A;}
+.xd-link{border:1px solid #1F63D6; background:#fff; color:#1F63D6; border-radius:99px; padding:4px 12px; font-weight:800; cursor:pointer; margin-left:auto;}
+.xd-big{background:#FFE1E1; border:1.5px solid #F2A3A3; border-radius:14px; padding:18px 16px; font-size:22px; font-weight:800; line-height:1.55; text-align:center;} .xd-big b{font-size:34px; font-weight:900;} .xd-big b.g{color:#157A3E;} .xd-big b.r{color:#C62828;}
+.xd-crit{margin:12px 0 0; padding-left:20px; display:grid; gap:8px; font-size:14px; line-height:1.55;} .xd-crit b{color:#C62828;}
+.xd-map{padding:8px;} .xd-map svg{width:100%; height:auto; display:block;}
+.xd-an{margin-top:10px; background:#fff; border:1px solid #C9DBF7; border-radius:12px; overflow:hidden; box-shadow:0 2px 6px rgba(11,58,143,.08);}
+.xd-ar{display:grid; grid-template-columns:150px 1fr; gap:10px; padding:6px 10px; border-top:1px solid #E3ECFB; font-size:12.5px; line-height:1.5; align-items:start;} .xd-ar:first-child{border-top:0;}
+.xd-ar span{font-weight:900; white-space:nowrap;} .xd-ar p{margin:0;} .xd-ar p b{color:#0A3B9A;}
+.xd-ar.watch span{color:#C0262D;} .xd-ar.improve span{color:#D9691A;} .xd-ar.fix span{color:#0A3B9A;} .xd-ar.keep span{color:#157A3E;} .xd-ar.praise span{color:#B8860B;}
+.xd-ar.watch{background:#FFF5F5;} .xd-ar.improve{background:#FFF8EE;} .xd-ar.fix{background:#F1F6FF;} .xd-ar.keep{background:#F1FBF4;} .xd-ar.praise{background:#FFFBEA;}
+@media (max-width:700px){ .xd-ar{grid-template-columns:1fr; gap:2px;} }
 /* Dark theme: พื้นหลังน้ำเงินเข้มไล่โทนไปเทาดำ */
 [data-theme="dark"] body, body[data-theme="dark"]{
   background: linear-gradient(165deg, #0D2347 0%, #0B1A33 30%, #0E1524 60%, #0A0C11 100%) fixed;
@@ -2109,7 +2152,7 @@ function drawRouteTop20Chart(){
       ds.forEach((d,di)=>{ if(chart.isDatasetVisible(di)===false||row>=4) return; const meta=chart.getDatasetMeta(di), P=pol(d.label), pts=meta.data, y=xs.bottom+18+row*27,
           col=typeof d.borderColor==='string'?d.borderColor:(typeof d.backgroundColor==='string'?d.backgroundColor:'#64748B'), nm=String(d.label||'').slice(0,12);
         ctx.save(); ctx.font=`700 12px ${D.font.family||'sans-serif'}`; ctx.textAlign='right'; ctx.textBaseline='middle'; const tw=ctx.measureText(nm).width;
-        ctx.fillStyle=col; ctx.beginPath(); ctx.arc(chart.chartArea.left-12-tw,y,4.5,0,7); ctx.fill(); ctx.fillStyle=css('--ink','#222'); ctx.fillText(nm,chart.chartArea.left-6,y); ctx.restore();
+        ctx.fillStyle=col; ctx.beginPath(); ctx.arc(chart.chartArea.left-12-tw,y,4.5,0,7); ctx.fill(); ctx.fillStyle=((chart.options.plugins&&chart.options.plugins.trendArrows&&chart.options.plugins.trendArrows.ink)||css('--ink','#222')); ctx.fillText(nm,chart.chartArea.left-6,y); ctx.restore();
         for(let j=1;j<pts.length;j++){ const a=pts[j-1], b=pts[j]; if(!a||!b||a.skip||b.skip) continue; const pc=pctChg(d.data[j-1],d.data[j]); if(pc==null) continue;
           const gap=Math.abs(b.x-a.x), size=gap>=70?'full':(gap>=44?'min':(gap>=22?'tri':null)); if(!size) continue; badge(ctx,(a.x+b.x)/2,y,pc,P,size); }
         row++; });
@@ -2151,10 +2194,10 @@ function renderThaiMapInfographic(){
   mount.querySelectorAll('.th-tgl button').forEach(b=>b.addEventListener('click',()=>{ THMAP.mode=b.dataset.m; thDraw(); }));
   thDraw();
 }
-function thDraw(){
-  const D=thData(), dl=THMAP.mode==='dl', svg=document.getElementById('thSvg'); if(!svg) return;
-  document.querySelectorAll('.th-tgl button').forEach(b=>b.classList.toggle('on',b.dataset.m===THMAP.mode));
-  document.getElementById('thTitle').innerHTML=dl?'เส้นทางวิกฤต <b style="color:#FF6B6B">Delay</b> ทั่วประเทศ':'พื้นที่ที่รักษาเวลาตาม HT ได้ <b style="color:#5BE08A">On Time</b> ดีที่สุด';
+function thDraw(pre,modeOv){
+  pre=pre||'th'; const D=thData(), dl=(modeOv||THMAP.mode)==='dl', svg=document.getElementById(pre+'Svg'); if(!svg) return;
+  if(pre==='th') document.querySelectorAll('.th-tgl button').forEach(b=>b.classList.toggle('on',b.dataset.m===THMAP.mode));
+  const _tt=document.getElementById(pre+'Title'); if(_tt) _tt.innerHTML=dl?'เส้นทางวิกฤต <b style="color:#FF6B6B">Delay</b> ทั่วประเทศ':'พื้นที่ที่รักษาเวลาตาม HT ได้ <b style="color:#5BE08A">On Time</b> ดีที่สุด';
   const col=dl?'#FF4D4D':'#3DDC84', hi=dl?'#FF8A80':'#7CF0A8', M=dl?'pDl':'pOn', cnt=dl?'dl':'on', ar=dl?'thm-arR':'thm-arG', gr=dl?'thm-gR':'thm-gG';
   const oR=thRank(D.origin,M,30), dR=thRank(D.dest,M,30);
   /* ขนาดจุดร้อน: จำนวนเที่ยว Delay/On Time ที่เกี่ยวข้องกับภาคนั้น (ต้นทาง+ปลายทาง) */
@@ -2205,8 +2248,8 @@ function thDraw(){
   svg.innerHTML=s;
   /* กล่องจุดเสี่ยง / เส้นทางต้นแบบ */
   const rr=thRank(D.route,M,10).slice(0,3), rt=(r)=>`<b>${thRouteName(r.k)}</b> (${dl?'Delay':'On Time'} ${fmt1(r[M])}%)`;
-  document.getElementById('thWarn').className='th-warn '+(dl?'dl':'on');
-  document.getElementById('thWarn').innerHTML=`<span class="th-ico">${dl?'⚠':'✔'}</span><div><b>${dl?'จุดเสี่ยงพิเศษ:':'เส้นทางต้นแบบที่รักษาเวลาได้ดี:'}</b> ${rr.length?rr.slice(0,2).map(rt).join(' และ '):'ไม่มีข้อมูลเพียงพอ'}</div>`;
+  const _tw=document.getElementById(pre+'Warn'); if(_tw){ _tw.className='th-warn '+(dl?'dl':'on');
+  _tw.innerHTML=`<span class="th-ico">${dl?'⚠':'✔'}</span><div><b>${dl?'จุดเสี่ยงพิเศษ:':'เส้นทางต้นแบบที่รักษาเวลาได้ดี:'}</b> ${rr.length?rr.slice(0,2).map(rt).join(' และ '):'ไม่มีข้อมูลเพียงพอ'}</div>`; }
   /* สรุปใต้ภาพ */
   const T=D.tot, bestD=thRank(D.dest,'pOn',30)[0], bestO=thRank(D.origin,'pOn',30)[0], worstD=thRank(D.dest,'pDl',30)[0], worstO=thRank(D.origin,'pDl',30)[0];
   const topPair=D.pair.filter(p=>p.g>=20).sort((a,b)=>b.pDl-a.pDl||b.dl-a.dl)[0], worstRoutes=thRank(D.route,'pDl',10).slice(0,3);
@@ -2226,7 +2269,7 @@ function thDraw(){
       topPair&&`คู่ภาควิกฤต: <b>${fineEsc(topPair.k.replace('>',' → '))}</b> Delay ${fmt1(topPair.pDl)}% (${fmt(topPair.dl)} เที่ยว)`,
       T.dl&&`Delay รุนแรง (&gt;90 นาที, ปรับ 2,000 บาท/ครั้ง) <b>${fmt(T.sv)}</b> เที่ยว = ${fmt1(T.sv/T.dl*100)}% ของ Delay ทั้งหมด`,
       `แนะนำ: ทบทวนเวลามาตรฐาน/รอบรถสำรองของเส้นทางข้างต้น และติดตามรายสัปดาห์`]);
-  document.getElementById('thSum').innerHTML=`<div class="ex-ins"><b class="lead">📌 สรุปสาระสำคัญ</b><ul>${left}</ul></div><div class="ex-ins th-crit"><b class="lead">🚨 จุดวิกฤติที่ต้องเร่งแก้ด่วน</b><ul>${right}</ul></div>`;
+  const _ts=document.getElementById(pre+'Sum'); if(_ts) _ts.innerHTML=`<div class="ex-ins"><b class="lead">📌 สรุปสาระสำคัญ</b><ul>${left}</ul></div><div class="ex-ins th-crit"><b class="lead">🚨 จุดวิกฤติที่ต้องเร่งแก้ด่วน</b><ul>${right}</ul></div>`;
 }
 
 /* ===== แนวโน้มรายสัปดาห์ตามปฏิทิน (จันทร์–อาทิตย์) แยก AB / CC ===== */
@@ -4239,85 +4282,173 @@ function execBarChart(id,labels,A,B,fn){
     options:{animation:false,responsive:true,maintainAspectRatio:false,layout:{padding:{top:38}},plugins:{legend:{labels:{color:ink}}},
       scales:{x:{ticks:{color:ink,font:{size:14}},grid:{display:false}},y:{beginAtZero:true,max:max*1.3,ticks:{color:ink},grid:{color:cssv('--line')}}}}});
 }
+const XD_INK='#0B1F44', XD_GRID='rgba(11,58,143,.16)', XD_TARGET=80;
+function xdAgg(rows,keyFn){
+  const m={}; rows.forEach(r=>{ const k=keyFn(r); if(k==null||k==='') return;
+    const o=m[k]||(m[k]={k,total:0,on:0,dl:0,nd:0,ds:0,sv:0,fine:0,nf:0,plates:new Set(),vt:r.vehType,grp:r.veh_group});
+    o.total++; o.fine+=r.fine||0; if((r.fine||0)>0) o.nf++; o.plates.add(r.plate);
+    if(r.result_cat==='On Time') o.on++; else if(r.result_cat==='Delay'){ o.dl++; o.ds+=r.delay_min||0; if((r.delay_min||0)>90) o.sv++; } else o.nd++; });
+  return Object.values(m).map(o=>{ const g=o.on+o.dl; return {...o,gps:g,pOn:g?o.on/g*100:0,pDl:g?o.dl/g*100:0,avg:o.dl?o.ds/o.dl:0,nPlates:o.plates.size}; });
+}
+const xdP=(ico,title,sub,body,cls)=>`<div class="xd-p ${cls||''}"><div class="xd-ph"><span class="xd-ico">${ico}</span><b>${title}</b>${sub?`<small>${sub}</small>`:''}</div><div class="xd-pb">${body}</div></div>`;
+const xdT=(head,rows,foot)=>`<div class="xd-tw"><table class="xd-t"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>${foot?`<tfoot><tr>${foot.map(c=>`<td>${c}</td>`).join('')}</tr></tfoot>`:''}</table></div>`;
+const xdDl=p=>`<td class="${p<=100-XD_TARGET?'ok':'bad'}">${fmt1(p)}%</td>`;
+const xdOn=p=>`<td class="${p>=XD_TARGET?'ok':'bad'}">${fmt1(p)}%</td>`;
+const xdArrow=(cur,prev,better,unit)=>{ if(prev==null||!isFinite(prev)) return ''; const x=cur-prev; if(Math.abs(x)<0.05) return '<i class="xd-d">• เท่าเดิม</i>'; const good=better==='up'?x>0:x<0; return `<i class="xd-d ${good?'g':'r'}">${good?'▲':'▼'} ${x>0?'+':'−'}${fmt1(Math.abs(x))}${unit||' จุด'}</i>`; };
+function xdHeroImg(){ try{ const bg=getComputedStyle(document.querySelector('header.topbar')).backgroundImage, m=bg.match(/url\("?([^")]+)"?\)/); return m?m[1]:''; }catch(e){ return ''; } }
+function xdTile(ico,lab,val,unit,cls,note){ return `<div class="xd-tile ${cls||''}"><div class="xd-ti">${ico}</div><div class="xd-tl">${lab}</div><div class="xd-tv">${val}</div><div class="xd-tu">${unit}</div>${note?`<div class="xd-tn">${note}</div>`:''}</div>`; }
 function buildExecTab(refreshOnly){
   const old=document.getElementById('tab-exec'), wasActive=old&&old.classList.contains('active'); if(old) old.remove();
   if(!LAST_PARSED_LEGS||!LAST_PARSED_LEGS.length) return;
   if(!refreshOnly||!EXEC_STAMP) EXEC_STAMP=new Date().toLocaleString('th-TH');
-  const st=getPeriodStats(), inc=includedLegs(), days=st.days, ld=st.latestDays, cum=st.cum, dly=st.daily;
+  const st=getPeriodStats(), inc=includedLegs(), days=st.days, ld=st.latestDays, cum=st.cum, dly=st.daily, fr0=fileRangeInfo();
+  const dayTxt=fr0.days+' วัน'+(DAY_FILTER==='wd'?' (ใช้ '+days.length+' วันทำงาน จ-ศ)':'');
+  const exclN=LAST_PARSED_LEGS.filter(r=>isExcludedRow(r)&&dayKeep(r)).length;
   const AB=execGrpStats(inc.filter(r=>r.veh_group==='AB')), CC=execGrpStats(inc.filter(r=>r.veh_group==='CC')), ALL=execGrpStats(inc);
-  const fr0=fileRangeInfo(), f1=fr0.from, f2=fr0.to, dayTxt=fr0.days+' วัน'+(DAY_FILTER==='wd'?' (ใช้ '+days.length+' วันทำงาน)':'');
-  /* --- 3) สรุปสำหรับผู้บริหาร --- */
-  const regFrom=execGroup(inc,r=>r.regionFrom).filter(x=>x.k!=='-').sort((a,b)=>b.dl-a.dl)[0];
-  const regTo=execGroup(inc,r=>r.regionTo).filter(x=>x.k!=='-').sort((a,b)=>b.dl-a.dl)[0];
-  const vt=execGroup(inc,r=>r.vehType).filter(x=>x.g>=30); const vtop=(vt.length?vt:execGroup(inc,r=>r.vehType)).sort((a,b)=>b.pct-a.pct)[0];
-  const platesFined=new Set(inc.filter(r=>r.fine>0).map(r=>r.plate)).size;
-  const ins=[];
-  ins.push(`อัตราการวิ่งรถตรงเวลาโดยรวมอยู่ที่ <b>${fmt1(cum.pctOn)}%</b> ${cum.pctOn<80?'ต่ำกว่าเกณฑ์ที่ควรควบคุม (แนะนำ >80%) ควรทบทวนเวลามาตรฐานและเส้นทางที่ล่าช้าซ้ำซาก':'เป็นไปตามเกณฑ์ที่ควรควบคุม (แนะนำ >80%) ควรรักษามาตรฐานนี้ต่อเนื่อง'}`);
-  if(regFrom||regTo) ins.push(`ภาคที่มีปัญหาความล่าช้าสูงสุดคือ ${regFrom?`<b>${fineEsc(regFrom.k)}</b> (ต้นทาง · Delay ${fmt(regFrom.dl)} เที่ยว)`:''}${regFrom&&regTo?' และ ':''}${regTo?`<b>${fineEsc(regTo.k)}</b> (ปลายทาง · Delay ${fmt(regTo.dl)} เที่ยว)`:''}`);
-  if(vtop) ins.push(`ชนิดรถที่ควรเฝ้าระวังคือ <b>${fineEsc(vtop.k)}</b> ซึ่งมี %Delay สูงสุด (${fmt1(vtop.pct)}%)`);
-  ins.push(`มูลค่าค่าปรับสะสมจากความล่าช้ารวม <b>${fmt(cum.fine)} บาท</b> จาก ${fmt(platesFined)} ทะเบียน ในช่วง ${f1}–${f2}${FINE_UPLOAD.active?' (สุทธิหลังหักไฟล์ขอยกเว้นค่าปรับ)':''}`);
-  ins.push(`พบเที่ยววิ่งที่ <b>ไม่มีข้อมูล GPS (No Data)</b> สูงถึง <b>${fmt1(cum.nodata/cum.total*100)}%</b> (${fmt(cum.nodata)} เที่ยว) ซึ่งไม่ถูกนำไปคำนวณ KPI — ควรตรวจสอบอุปกรณ์ GPS ให้ครบถ้วนเพื่อความแม่นยำของรายงานรอบถัดไป`);
-  /* --- 4) AB vs CC --- */
-  const grpRow=(n,s,pill)=>`<tr><td><span class="ex-pill ${pill}">${n}</span></td><td>${fmt(s.total)}</td><td>${fmt(s.gps)}</td><td class="g">${fmt(s.ontime)}</td><td class="r">${fmt(s.delay)}</td><td>${fmt(s.nodata)}</td><td class="g">${fmt1(s.pctOn)}%</td><td class="r">${fmt1(s.pctDelay)}%</td><td>${fmt1(s.nodataPct)}%</td><td>${fmt1(s.avgDelay)}</td></tr>`;
+  const plates=xdAgg(inc,r=>r.plate), nPlates=plates.length, platesFined=plates.filter(p=>p.fine>0).length;
+  const vts=xdAgg(inc,r=>r.vehType).sort((a,b)=>b.pDl-a.pDl||b.total-a.total);
+  const regO=xdAgg(inc,r=>TH_REG[r.regionFrom]?r.regionFrom:null), regD=xdAgg(inc,r=>TH_REG[r.regionTo]?r.regionTo:null);
+  const regs=Object.keys(TH_REG).filter(k=>regO.some(x=>x.k===k)||regD.some(x=>x.k===k)), gO=k=>regO.find(x=>x.k===k)||{total:0,gps:0,dl:0,pDl:0,avg:0}, gD=k=>regD.find(x=>x.k===k)||{total:0,gps:0,dl:0,pDl:0,avg:0};
+  regs.sort((a,b)=>gO(b).pDl-gO(a).pDl);
+  const fineSys=inc.reduce((a,r)=>a+(FINE_UPLOAD.active?(r.fine_sys||0):(r.fine||0)),0), fineWv=inc.reduce((a,r)=>a+(r.fine_wv||0),0), fineNet=cum.fine;
+  const n500=inc.filter(r=>r.fine===500).length, n2000=inc.filter(r=>r.fine===2000).length;
+  const topFine=plates.filter(p=>p.fine>0).sort((a,b)=>b.fine-a.fine).slice(0,10);
+  const topDl=plates.filter(p=>p.gps>=5).sort((a,b)=>b.dl-a.dl||b.pDl-a.pDl).slice(0,10);
+  const owners=(()=>{ const m=xdAgg(inc,r=>{ const d=(typeof DRIVER_BY_PLATE!=='undefined')&&DRIVER_BY_PLATE[r.plate]; return (d&&d['เจ้าของรถ'])?d['เจ้าของรถ']:'ไม่ระบุเจ้าของรถ'; }); return m; })();
+  const topOwn=owners.filter(o=>o.gps>=20).sort((a,b)=>b.pDl-a.pDl).slice(0,10), ownList=topOwn.length?topOwn:owners.sort((a,b)=>b.pDl-a.pDl).slice(0,10);
+  const W=weeklyCalData().weeks;
+  /* ---- ภาพรวม (หัวข้อ 1) ---- */
+  const tiles=`<div class="xd-tiles">${xdTile('📋','เที่ยววิ่งทั้งหมด',fmt(cum.total),'เที่ยว','b')}${xdTile('✅','%On Time',fmt1(cum.pctOn)+'%','จาก '+fmt(cum.ontime+cum.delay)+' เที่ยวมี GPS','g',`เป้าหมาย ≥ ${XD_TARGET}%`)}${xdTile('⏱','%Delay',fmt1(cum.pctDelay)+'%',fmt(cum.delay)+' เที่ยว','r')}${xdTile('💰','ค่าปรับสุทธิ',fmt(cum.fine),'บาท · '+fmt(platesFined)+' ทะเบียน','y')}${xdTile('📡','No Data (ไม่มี GPS)',fmt(cum.nodata),fmt1(cum.total?cum.nodata/cum.total*100:0)+'% ของเที่ยว','n')}${xdTile('🚫','เส้นทางยกเว้น',fmt(exclN),'เที่ยว ไม่นำมาคำนวณ','n')}</div>`;
+  const pcard=(t,sub,s,cmp)=>`<div class="xd-pc"><b>${t}</b><small>${sub}</small><div class="xd-pg"><div><span>เที่ยว</span><b>${fmt(s.total)}</b></div><div><span>%On Time</span><b class="g">${fmt1(s.pctOn)}%</b>${cmp?xdArrow(s.pctOn,cum.pctOn,'up'):''}</div><div><span>%Delay</span><b class="r">${fmt1(s.pctDelay)}%</b>${cmp?xdArrow(s.pctDelay,cum.pctDelay,'down'):''}</div><div><span>ค่าปรับ</span><b>${fmt(s.fine)}</b></div></div></div>`;
+  const periods=`<div class="xd-pcs">${pcard('ประสิทธิภาพสะสม',`${fr0.from} – ${fr0.to} · ${dayTxt}`,cum,false)}${pcard('ประสิทธิภาพรายวัน',`ล่าสุด ${ld.length>1?ld[0]+' – '+ld[ld.length-1]:ld[0]} · ${ld.length} วัน`,dly,true)}</div>`;
+  /* ---- AB / CC (หัวข้อ 2) ---- */
+  const grow=(n,s,c)=>`<tr><td><span class="xd-pill ${c}">${n}</span></td><td>${fmt(s.total)}</td><td>${fmt(s.gps)}</td><td>${fmt(s.ontime)}</td><td>${fmt(s.delay)}</td><td>${fmt(s.nodata)}</td>${xdOn(s.pctOn)}${xdDl(s.pctDelay)}<td>${fmt1(s.avgDelay)}</td></tr>`;
+  const tblGrp=xdT(['ประเภท','เที่ยว<br>ทั้งหมด','เที่ยว<br>มี GPS','On Time','Delay','No Data','%On Time','%Delay','ล่าช้าเฉลี่ย<br>(นาที)'],[grow('AB',AB,'ab'),grow('CC',CC,'cc')],['รวม',fmt(ALL.total),fmt(ALL.gps),fmt(ALL.ontime),fmt(ALL.delay),fmt(ALL.nodata),fmt1(ALL.pctOn)+'%',fmt1(ALL.pctDelay)+'%',fmt1(ALL.avgDelay)]);
   const hi=AB.pctDelay>=CC.pctDelay?'AB':'CC', lo=hi==='AB'?'CC':'AB', H=hi==='AB'?AB:CC, Lw=hi==='AB'?CC:AB;
-  const ana=`กลุ่มรถ <b>${hi}</b> มีสัดส่วนความล่าช้าสูงกว่า (AB ${fmt1(AB.pctDelay)}% vs CC ${fmt1(CC.pctDelay)}%) โดยรถกลุ่ม ${hi} มีนาทีล่าช้าเฉลี่ย${H.avgDelay>=Lw.avgDelay?'สูงกว่า':'ต่ำกว่า'} (${hi} ${fmt1(H.avgDelay)} นาที เทียบกับ ${lo} ${fmt1(Lw.avgDelay)} นาที)${H.severePct>Lw.severePct?` ซึ่งอาจมาจากสัดส่วนรายการล่าช้ารุนแรง (>90 นาที) ในกลุ่ม ${hi} ที่สูงกว่า (${fmt1(H.severePct)}% vs ${fmt1(Lw.severePct)}%)`:''} — ควรตรวจสอบสาเหตุการล่าช้าเฉพาะจุด เช่น การรอสินค้า/รถเสีย/สภาพจราจร นอกจากนี้ยังพบเที่ยววิ่งที่ <b>ไม่มีข้อมูล GPS (No Data) ${fmt1(ALL.nodataPct)}%</b> (${fmt(ALL.nodata)} เที่ยว) ซึ่งแยกออกจากการคำนวณ On Time/Delay แนะนำให้ตรวจสอบอุปกรณ์ GPS/สัญญาณของทะเบียนที่พบ No Data บ่อย เพื่อให้ข้อมูลครบถ้วนสำหรับการประเมิน KPI ในรอบถัดไป`;
-  /* --- 5) เปรียบเทียบตามช่วงที่เลือก (หัวข้อ 8) --- */
+  const anaGrp=`<div class="xd-note">กลุ่ม <b>${hi}</b> มี %Delay สูงกว่า (${hi} ${fmt1(H.pctDelay)}% vs ${lo} ${fmt1(Lw.pctDelay)}%) ล่าช้าเฉลี่ย ${fmt1(H.avgDelay)} เทียบ ${fmt1(Lw.avgDelay)} นาที${H.severePct>Lw.severePct?` · Delay รุนแรง (>90 นาที) ${fmt1(H.severePct)}% vs ${fmt1(Lw.severePct)}%`:''} · No Data ${fmt1(ALL.nodataPct)}% (${fmt(ALL.nodata)} เที่ยว) ควรตรวจ GPS</div>`;
+  /* ---- ประเภทรถ (หัวข้อ 4) ---- */
+  const tblVt=xdT(['ชนิดรถ','เที่ยว<br>มี GPS','On Time','Delay','%Delay','ล่าช้าเฉลี่ย<br>(นาที)','ค่าปรับ<br>(บาท)'],vts.slice(0,8).map(v=>`<tr><td class="l">${fineEsc(v.k)}</td><td>${fmt(v.gps)}</td><td>${fmt(v.on)}</td><td>${fmt(v.dl)}</td>${xdDl(v.pDl)}<td>${fmt1(v.avg)}</td><td>${fmt(v.fine)}</td></tr>`),null);
+  /* ---- ภาค (หัวข้อ 2) ---- */
+  const tblReg=xdT(['#','ภาค','เที่ยว<br>ต้นทาง','%Delay<br>ต้นทาง','เที่ยว<br>ปลายทาง','%Delay<br>ปลายทาง','ล่าช้าเฉลี่ย<br>ต้นทาง (นาที)'],regs.map((k,i)=>`<tr><td>${i+1}</td><td class="l"><b>${fineEsc(k)}</b> <small>${TH_REG[k].en}</small></td><td>${fmt(gO(k).gps)}</td>${xdDl(gO(k).pDl)}<td>${fmt(gD(k).gps)}</td>${xdDl(gD(k).pDl)}<td>${fmt1(gO(k).avg)}</td></tr>`),['','รวม',fmt(ALL.gps),fmt1(ALL.pctDelay)+'%',fmt(ALL.gps),fmt1(ALL.pctDelay)+'%',fmt1(ALL.avgDelay)]);
+  /* ---- แนวโน้ม/รายสัปดาห์ (หัวข้อ 3) ---- */
+  const tblWk=xdT(['สัปดาห์ (จ–อา)','%Delay<br>AB','%Delay<br>CC','%Delay<br>รวม','เทียบสัปดาห์ก่อน','ค่าปรับ<br>(บาท)'],W.map((w,i)=>`<tr><td class="l"><b>${w.label.replace('สัปดาห์ที่ ','ส.')}</b>${w.partial?' *':''}</td>${xdDl(w.g.AB.pctDelay)}${xdDl(w.g.CC.pctDelay)}${xdDl(w.g.ALL.pctDelay)}<td>${i?xdArrow(w.g.ALL.pctDelay,W[i-1].g.ALL.pctDelay,'down'):'—'}</td><td>${fmt(w.g.ALL.fine)}</td></tr>`),null);
+  /* ---- ค่าปรับ (หัวข้อ 5) ---- */
+  const fineTiles=`<div class="xd-tiles s3">${xdTile('🧮',FINE_UPLOAD.active?'ค่าปรับตามระบบ':'ค่าปรับรวม',fmt(fineSys),'บาท','b')}${FINE_UPLOAD.active?xdTile('📝','ขอยกเว้น','− '+fmt(fineWv),'บาท','g'):xdTile('500','ปรับ 500 บาท',fmt(n500),'ครั้ง','y')}${FINE_UPLOAD.active?xdTile('💰','ค่าปรับสุทธิ',fmt(fineNet),'บาท','r'):xdTile('2K','ปรับ 2,000 บาท',fmt(n2000),'ครั้ง','r')}</div>`;
+  const tblFine=xdT(['#','ทะเบียน','ชนิดรถ','ครั้ง','ค่าปรับสุทธิ<br>(บาท)','ผู้ขอ','วันที่ขอ'],topFine.map((p,i)=>{ const q=fineReqByPlate(p.k); return `<tr><td>${i+1}</td><td class="l mono">${fineEsc(p.k)}</td><td class="l">${fineEsc(p.vt||'')}</td><td>${fmt(p.nf)}</td><td class="bad"><b>${fmt(p.fine)}</b></td><td>${fineEsc(q.req)}</td><td>${fineEsc(q.date)}</td></tr>`; }),['','รวม '+fmt(platesFined)+' ทะเบียน','',fmt(inc.filter(r=>r.fine>0).length),fmt(fineNet),'','']);
+  /* ---- รายทะเบียน (หัวข้อ 6) ---- */
+  const tblPl=xdT(['#','ทะเบียน','ชนิดรถ','เที่ยว<br>มี GPS','Delay','%Delay','ล่าช้าเฉลี่ย<br>(นาที)'],topDl.map((p,i)=>`<tr><td>${i+1}</td><td class="l mono">${fineEsc(p.k)}</td><td class="l">${fineEsc(p.vt||'')}</td><td>${fmt(p.gps)}</td><td>${fmt(p.dl)}</td>${xdDl(p.pDl)}<td>${fmt1(p.avg)}</td></tr>`),null);
+  /* ---- เจ้าของรถ (หัวข้อ 7) ---- */
+  const tblOw=xdT(['#','เจ้าของรถ','ทะเบียน','เที่ยว<br>มี GPS','%On Time','%Delay','ค่าปรับ<br>(บาท)'],ownList.map((o,i)=>`<tr><td>${i+1}</td><td class="l">${fineEsc(o.k.length>34?o.k.slice(0,32)+'…':o.k)}</td><td>${fmt(o.nPlates)}</td><td>${fmt(o.gps)}</td>${xdOn(o.pOn)}${xdDl(o.pDl)}<td>${fmt(o.fine)}</td></tr>`),null);
+  /* ---- เปรียบเทียบช่วงเวลา (หัวข้อ 8) ---- */
   let cmpHtml='', cmpOk=false, A=null, B=null, rsA=null, rsB=null;
   if(CMP.a1&&CMP.a2&&CMP.b1&&CMP.b2){ rsA=cmpRows(CMP.a1,CMP.a2,CMP.group); rsB=cmpRows(CMP.b1,CMP.b2,CMP.group); cmpOk=rsA.inc.length>0&&rsB.inc.length>0; }
-  if(cmpOk){
-    A=cmpCalc(rsA); B=cmpCalc(rsB);
-    const nd=(x,y)=>Math.round((new Date(y)-new Date(x))/864e5)+1, lbl=(x,y)=>x===y?isoToThai(x):`${isoToThai(x)} – ${isoToThai(y)}`;
-    const cards=CMP_METRICS.map(m=>{ const a=A[m.key], b=B[m.key], dt=cmpDelta(m,a,b); let sub='';
-      if(m.key==='pctOn') sub=`On Time ${fmt(A.ontime)} → ${fmt(B.ontime)} เที่ยว`; if(m.key==='pctDelay') sub=`Delay ${fmt(A.delay)} → ${fmt(B.delay)} เที่ยว`;
-      if(m.key==='nodata') sub=`${fmt1(A.nodataPct)}% → ${fmt1(B.nodataPct)}% ของเที่ยวทั้งหมด`; if(m.key==='excl') sub=`${fmt1(A.exclPct)}% → ${fmt1(B.exclPct)}% ของเที่ยวทั้งหมด`;
-      if(m.key==='total') sub=`${fmt(Math.round(A.total/nd(CMP.a1,CMP.a2)))} → ${fmt(Math.round(B.total/nd(CMP.b1,CMP.b2)))} เที่ยว/วัน`;
-      const suf=m.pct?'%':'';
-      return `<div class="cmp-card ${dt.cls}"><div class="cmp-k">${m.label}</div><div class="cmp-vals"><div><small>ช่วงที่ 1</small><span>${cmpFmt(m,a)}${suf}</span></div><i>→</i><div><small>ช่วงที่ 2</small><b class="${dt.cls}">${cmpFmt(m,b)}${suf}</b></div></div><div class="cmp-delta ${dt.cls}">${dt.html}</div><div class="cmp-sub">${sub||'&nbsp;'}</div></div>`; }).join('');
-    cmpHtml=`<div class="cmp-banner"><span>🚚 ${CMP_GROUP_LABEL[CMP.group]}</span><span class="p1">ช่วงที่ 1: ${lbl(CMP.a1,CMP.a2)} (${nd(CMP.a1,CMP.a2)} วัน)</span><span class="p2">ช่วงที่ 2: ${lbl(CMP.b1,CMP.b2)} (${nd(CMP.b1,CMP.b2)} วัน)</span>
-      <button class="ex-link no-capture" type="button" onclick="switchTab('compare')">เปลี่ยนช่วงเวลาที่หัวข้อ 8 ›</button></div>
-      <div class="cmp-cards">${cards}</div>
-      <div class="panel" style="margin-top:14px;"><h3>%On Time vs %Delay</h3><div class="chart-wrap" style="height:320px;"><canvas id="exChCmp"></canvas></div></div>
-      <div class="panel cmp-insights" style="margin-top:14px;">${cmpInsights(A,B,rsA,rsB,CMP.group)}</div>`;
-  } else cmpHtml=`<div class="panel cmp-empty">ยังไม่มีข้อมูลในช่วงเวลาที่เลือก — เลือกช่วงเวลาที่หัวข้อ 8 แล้วกด “ประมวลผล” <button class="ex-link no-capture" type="button" onclick="switchTab('compare')">ไปหัวข้อ 8 ›</button></div>`;
-  /* --- ประกอบหน้า --- */
+  if(cmpOk){ A=cmpCalc(rsA); B=cmpCalc(rsB);
+    const lbl=(x,y)=>x===y?isoToThai(x):`${isoToThai(x)} – ${isoToThai(y)}`;
+    const rows=CMP_METRICS.map(m=>{ const dt=cmpDelta(m,A[m.key],B[m.key]), sf=m.pct?'%':''; return `<tr><td class="l">${m.label}</td><td>${cmpFmt(m,A[m.key])}${sf}</td><td><b>${cmpFmt(m,B[m.key])}${sf}</b></td><td class="xd-dc ${dt.cls}">${dt.html}</td></tr>`; });
+    cmpHtml=`<div class="xd-chips"><span>🚚 ${CMP_GROUP_LABEL[CMP.group]}</span><span class="c1">ช่วงที่ 1: ${lbl(CMP.a1,CMP.a2)}</span><span class="c2">ช่วงที่ 2: ${lbl(CMP.b1,CMP.b2)}</span><button class="xd-link no-capture" type="button" onclick="switchTab('compare')">เปลี่ยนช่วงที่หัวข้อ 8 ›</button></div>
+      <div class="xd-two"><div>${xdT(['ตัวชี้วัด','ช่วงที่ 1','ช่วงที่ 2','เปลี่ยนแปลง'],rows,null)}</div><div class="xd-cv"><canvas id="xdChCmp"></canvas></div></div>`;
+  } else cmpHtml=`<div class="xd-note">ยังไม่มีข้อมูลในช่วงเวลาที่เลือก — <button class="xd-link no-capture" type="button" onclick="switchTab('compare')">ไปเลือกช่วงที่หัวข้อ 8 ›</button></div>`;
+  /* ---- สรุปผล + จุดวิกฤต ---- */
+  const dT=cum.pctOn-XD_TARGET, D8=thData(), wr=thRank(D8.route,'pDl',10).slice(0,2), wReg=thRank(D8.origin,'pDl',30)[0];
+  const big=`ประสิทธิภาพ On Time สะสม <b class="${dT>=0?'g':'r'}">${fmt1(cum.pctOn)}%</b><br>${dT>=0?'สูงกว่า':'ต่ำกว่า'}เป้าหมาย ${XD_TARGET}% อยู่ <b class="${dT>=0?'g':'r'}">${fmt1(Math.abs(dT))} จุด</b>`;
+  const crit=[`ค่าปรับสุทธิ <b>${fmt(cum.fine)} บาท</b> จาก ${fmt(platesFined)} ทะเบียน${FINE_UPLOAD.active?` (ยกเว้นแล้ว ${fmt(fineWv)} บาท)`:''}`,
+    wReg&&`ภาคต้นทางที่ Delay สูงสุด: <b>${fineEsc(wReg.k)}</b> ${fmt1(wReg.pDl)}%`, wr[0]&&`เส้นทางเสี่ยง: <b>${thRouteName(wr[0].k)}</b> Delay ${fmt1(wr[0].pDl)}%${wr[1]?` และ <b>${thRouteName(wr[1].k)}</b> ${fmt1(wr[1].pDl)}%`:''}`,
+    topDl[0]&&`ทะเบียนที่ Delay มากสุด: <b>${fineEsc(topDl[0].k)}</b> ${fmt(topDl[0].dl)} เที่ยว (${fmt1(topDl[0].pDl)}%)`,
+    `No Data <b>${fmt1(ALL.nodataPct)}%</b> (${fmt(ALL.nodata)} เที่ยว) — ตรวจอุปกรณ์ GPS`].filter(Boolean);
+  /* ---- วิเคราะห์สั้นๆ ทุกหัวข้อ: เฝ้าระวัง / ปรับปรุง / แนวทางแก้ไข / ต้องรักษา / ชมเชย ---- */
+  const xdA=o=>{ const rw=[['watch','🔴','จุดที่ต้องเฝ้าระวัง'],['improve','🟠','จุดที่ควรปรับปรุง'],['fix','🛠','แนวทางแก้ไข'],['keep','🟢','จุดที่ดี ต้องรักษา'],['praise','🏅','จุดที่ควรชมเชย']].filter(r=>o&&o[r[0]]);
+    return rw.length?`<div class="xd-an">${rw.map(r=>`<div class="xd-ar ${r[0]}"><span>${r[1]} ${r[2]}</span><p>${o[r[0]]}</p></div>`).join('')}</div>`:''; };
+  const nm=s=>`<b>${fineEsc(s)}</b>`, okD=p=>p<=100-XD_TARGET, J=a=>a.filter(Boolean).join(' · ');
+  const allow=Math.floor((cum.ontime+cum.delay)*(100-XD_TARGET)/100), needCut=Math.max(0,cum.delay-allow);
+  const evalPl=plates.filter(p=>p.gps>=5), okPl=evalPl.filter(p=>okD(p.pDl)).length, bestPl=plates.filter(p=>p.gps>=10).sort((a,b)=>b.pOn-a.pOn||b.gps-a.gps).slice(0,3);
+  const anaOv={
+    watch:J([cum.pctOn<XD_TARGET&&`%On Time ${nm(fmt1(cum.pctOn)+'%')} ต่ำกว่าเป้า ${XD_TARGET}% อยู่ ${fmt1(XD_TARGET-cum.pctOn)} จุด`, dly.pctDelay>cum.pctDelay+1&&`รายวันล่าสุด %Delay ${fmt1(dly.pctDelay)}% สูงกว่าสะสม`, ALL.nodataPct>=30&&`No Data ${fmt1(ALL.nodataPct)}% ทำให้ KPI คลาดเคลื่อน`]),
+    improve:needCut>0?`ต้องลด Delay อีกประมาณ ${nm(fmt(needCut))} เที่ยว จึงถึงเป้า ${XD_TARGET}%`:`รักษา %Delay ให้ต่ำกว่า ${100-XD_TARGET}% ต่อเนื่อง`,
+    fix:ALL.nodataPct>=30?'ซ่อม/ตรวจอุปกรณ์ GPS ให้ครบ และทบทวนเวลามาตรฐานของเส้นทางที่ Delay ซ้ำ':'ทบทวนเวลามาตรฐาน และจัดรอบรถสำรองในเส้นทางที่ Delay ซ้ำ',
+    keep:evalPl.length?`${fmt(okPl)} จาก ${fmt(evalPl.length)} ทะเบียน (${fmt1(okPl/evalPl.length*100)}%) ผ่านเกณฑ์ On Time ≥ ${XD_TARGET}%${dly.pctOn>cum.pctOn?' · รายวันล่าสุดดีกว่าสะสม':''}`:'',
+    praise:bestPl[0]?`ทะเบียน ${nm(bestPl[0].k)} On Time ${fmt1(bestPl[0].pOn)}% (${fmt(bestPl[0].gps)} เที่ยว)`:''};
+  const anaG={ watch:`กลุ่ม ${nm(hi)} %Delay ${fmt1(H.pctDelay)}%${okD(H.pctDelay)?'':' เกินเกณฑ์'} · ล่าช้าเฉลี่ย ${fmt1(H.avgDelay)} นาที`,
+    improve:H.pctDelay>Lw.pctDelay?`ลด %Delay กลุ่ม ${hi} อีก ${fmt1(H.pctDelay-Lw.pctDelay)} จุด ให้เทียบเท่า ${lo}`:'',
+    fix:H.severePct>Lw.severePct?`ตรวจรายการ Delay รุนแรง (>90 นาที) ของ ${hi} (${fmt1(H.severePct)}%): รอสินค้า/รถเสีย/จราจร`:`ติดตามเส้นทางที่ Delay ซ้ำของกลุ่ม ${hi} รายสัปดาห์`,
+    keep:`กลุ่ม ${nm(lo)} %On Time ${fmt1(Lw.pctOn)}% — คงแนวปฏิบัติเดิม`, praise:okD(Lw.pctDelay)?`กลุ่ม ${nm(lo)} ผ่านเกณฑ์ (Delay ${fmt1(Lw.pctDelay)}%)`:''};
+  const rv=regs.filter(k=>gO(k).gps>=30).sort((a,b)=>gO(b).pDl-gO(a).pDl), dRank=regD.filter(x=>x.gps>=30), worstD=dRank.slice().sort((a,b)=>b.pDl-a.pDl)[0], bestD=dRank.slice().sort((a,b)=>b.pOn-a.pOn)[0], worstO=rv[0], bestO=rv[rv.length-1];
+  const anaReg={ watch:J([worstO&&`ต้นทาง ${nm(worstO)} Delay ${fmt1(gO(worstO).pDl)}%`, worstD&&`ปลายทาง ${nm(worstD.k)} Delay ${fmt1(worstD.pDl)}%`]),
+    improve:rv.length?`${fmt(rv.filter(k=>!okD(gO(k).pDl)).length)} จาก ${fmt(rv.length)} ภาคเกินเกณฑ์ %Delay > ${100-XD_TARGET}%`:'',
+    fix:worstO?`ทบทวนเวลามาตรฐาน/จุดรอสินค้าของเส้นทางจากภาค ${worstO} และเพิ่มรถสำรองช่วงเร่งด่วน`:'',
+    keep:bestD?`ปลายทาง ${nm(bestD.k)} On Time ${fmt1(bestD.pOn)}% — รักษาไว้`:'', praise:bestO&&bestO!==worstO?`ต้นทาง ${nm(bestO)} Delay เพียง ${fmt1(gO(bestO).pDl)}%`:''};
+  const wR=thRank(D8.route,'pDl',10).slice(0,3), bR=thRank(D8.route,'pOn',10).slice(0,2);
+  const anaMap={ watch:wR[0]?`${thRouteName(wR[0].k)} Delay ${fmt1(wR[0].pDl)}%${wR[1]?` · ${thRouteName(wR[1].k)} ${fmt1(wR[1].pDl)}%`:''}`:'',
+    improve:D8.route.filter(r=>r.g>=10&&r.pDl>50).length?`${fmt(D8.route.filter(r=>r.g>=10&&r.pDl>50).length)} เส้นทางมี Delay เกินครึ่งของเที่ยว`:'',
+    fix:wR[0]?`ปรับรอบ/เวลามาตรฐานใหม่ของ ${wR.slice(0,2).map(r=>thRouteName(r.k)).join(' และ ')} และกำหนดผู้รับผิดชอบรายเส้นทาง`:'',
+    keep:bR[0]?`${thRouteName(bR[0].k)} On Time ${fmt1(bR[0].pOn)}% — ใช้เป็นต้นแบบ`:'', praise:bR[1]?`${thRouteName(bR[1].k)} On Time ${fmt1(bR[1].pOn)}% (${fmt(bR[1].g)} เที่ยว)`:''};
+  const dayAgg=xdAgg(inc,r=>r.opDateStr).filter(x=>x.gps>=20), maxDay=dayAgg.slice().sort((a,b)=>b.pDl-a.pDl)[0], minDay=dayAgg.slice().sort((a,b)=>a.pDl-b.pDl)[0];
+  const wdAgg=xdAgg(inc,r=>r.opDateStr?EXEC_WD[new Date(thaiToISO(r.opDateStr)+'T00:00:00Z').getUTCDay()]:null).filter(x=>x.gps>=20), wdW=wdAgg.slice().sort((a,b)=>b.pDl-a.pDl)[0];
+  const wl=W[W.length-1], wp=W.length>1?W[W.length-2]:null;
+  const anaTr={ watch:J([maxDay&&`วันที่ ${nm(maxDay.k.slice(0,5))} %Delay สูงสุด ${fmt1(maxDay.pDl)}%`, wl&&wp&&wl.g.ALL.pctDelay>wp.g.ALL.pctDelay+1&&`สัปดาห์ล่าสุดแย่ลง +${fmt1(wl.g.ALL.pctDelay-wp.g.ALL.pctDelay)} จุด`]),
+    improve:wdW?`วัน${nm(wdW.k)} Delay สูงสุดในรอบสัปดาห์ (${fmt1(wdW.pDl)}%)`:'', fix:wdW?`เสริมรถสำรอง/ตรวจรอบโหลดสินค้าในวัน${wdW.k} และติดตามรายสัปดาห์`:'',
+    keep:minDay?`วันที่ ${nm(minDay.k.slice(0,5))} %Delay ต่ำสุด ${fmt1(minDay.pDl)}% — ใช้เป็นแนวปฏิบัติ`:'',
+    praise:wl&&wp&&wl.g.ALL.pctDelay<wp.g.ALL.pctDelay-0.05?`สัปดาห์ล่าสุด %Delay ลดลง ${fmt1(wp.g.ALL.pctDelay-wl.g.ALL.pctDelay)} จุด เทียบสัปดาห์ก่อน`:''};
+  const vtE=vts.filter(v=>v.gps>=30), vtW=(vtE.length?vtE:vts)[0], vtB=vtE.slice().sort((a,b)=>a.pDl-b.pDl)[0];
+  const anaVt={ watch:vtW?`${nm(vtW.k)} %Delay สูงสุด ${fmt1(vtW.pDl)}% (${fmt(vtW.dl)} เที่ยว)`:'', improve:vtE.length?`${fmt(vtE.filter(v=>!okD(v.pDl)).length)} จาก ${fmt(vtE.length)} ชนิดรถเกินเกณฑ์ %Delay`:'',
+    fix:vtW?`ตรวจสภาพ/แผนซ่อมบำรุงรถ ${vtW.k} และเวลามาตรฐานของเส้นทางที่ใช้`:'', keep:vtB&&vtB!==vtW?`${nm(vtB.k)} Delay ${fmt1(vtB.pDl)}% — รักษาไว้`:'', praise:vtB&&okD(vtB.pDl)?`${nm(vtB.k)} ผ่านเกณฑ์ On Time ≥ ${XD_TARGET}%`:''};
+  const fineTop3=topFine.slice(0,3).reduce((a,p)=>a+p.fine,0), svN=inc.filter(r=>r.result_cat==='Delay'&&(r.delay_min||0)>90).length, cleanPl=plates.filter(p=>p.gps>=20&&p.fine===0).length;
+  const anaFine={ watch:topFine.length?`Top 3 ทะเบียนรวม ${fmt(fineTop3)} บาท (${fmt1(fineNet?fineTop3/fineNet*100:0)}% ของค่าปรับ) · Delay รุนแรง >90 นาที ${fmt(svN)} เที่ยว`:'',
+    improve:n2000?`ลดเที่ยวที่ถูกปรับ 2,000 บาท (${fmt(n2000)} ครั้ง = ${fmt(n2000*2000)} บาท)`:'', fix:topFine.length?`โฟกัส ${topFine.slice(0,3).map(p=>nm(p.k)).join(', ')} ตรวจเหตุ (รอสินค้า/รถเสีย) ก่อนยื่นขอยกเว้น`:'',
+    keep:FINE_UPLOAD.active?`ยกเว้นแล้ว ${fmt(fineWv)} บาท (${fmt1(fineSys?fineWv/fineSys*100:0)}% ของค่าปรับตามระบบ) — ตรวจเหตุผลให้ครบ`:`${fmt(nPlates-platesFined)} จาก ${fmt(nPlates)} ทะเบียนไม่ถูกปรับ`,
+    praise:cleanPl?`${fmt(cleanPl)} ทะเบียนที่วิ่ง ≥ 20 เที่ยว (มี GPS) ไม่ถูกปรับเลย`:''};
+  const badPl=evalPl.filter(p=>p.pDl>40).length;
+  const anaPl={ watch:topDl[0]?`${nm(topDl[0].k)} Delay ${fmt(topDl[0].dl)} เที่ยว (${fmt1(topDl[0].pDl)}%)${topDl[1]?` · ${nm(topDl[1].k)} ${fmt(topDl[1].dl)} เที่ยว`:''}`:'', improve:badPl?`${fmt(badPl)} ทะเบียนมี %Delay เกิน 40%`:'',
+    fix:topDl[0]?'สอบถามคนขับ/เส้นทางของ Top 3 และกำหนดแผนแก้รายทะเบียน พร้อมติดตามรายสัปดาห์':'',
+    keep:evalPl.length?`${fmt(okPl)} จาก ${fmt(evalPl.length)} ทะเบียนผ่านเกณฑ์ — รักษามาตรฐาน`:'', praise:bestPl.length?`${bestPl.map(p=>nm(p.k)+' ('+fmt1(p.pOn)+'%)').join(', ')} On Time สูงสุด`:''};
+  const ownE=owners.filter(o=>o.gps>=20), ownW=ownE.slice().sort((a,b)=>b.pDl-a.pDl)[0], ownB=ownE.slice().sort((a,b)=>a.pDl-b.pDl)[0];
+  const anaOw={ watch:ownW?`${nm(ownW.k.length>30?ownW.k.slice(0,28)+'…':ownW.k)} %Delay ${fmt1(ownW.pDl)}% (${fmt(ownW.nPlates)} ทะเบียน)`:'', improve:ownE.length?`${fmt(ownE.filter(o=>!okD(o.pDl)).length)} จาก ${fmt(ownE.length)} เจ้าของรถเกินเกณฑ์ %Delay`:'',
+    fix:ownW?'ประชุม/ส่งรายงานรายสัปดาห์ให้เจ้าของรถที่เกินเกณฑ์ พร้อมแผนปรับปรุงเส้นทางและคนขับ':'', keep:ownB&&ownB!==ownW?`${nm(ownB.k.length>30?ownB.k.slice(0,28)+'…':ownB.k)} %Delay ต่ำสุด ${fmt1(ownB.pDl)}% — รักษาไว้`:'',
+    praise:ownB&&okD(ownB.pDl)?`${nm(ownB.k.length>30?ownB.k.slice(0,28)+'…':ownB.k)} ผ่านเกณฑ์ On Time ≥ ${XD_TARGET}%`:''};
+  let anaCmp=null;
+  if(cmpOk){ const pf=CMP_METRICS.filter(m=>m.better).map(m=>{ const a=A[m.key], b=B[m.key]; return {m,a,b,good:m.better==='up'?b>a:b<a,d:b-a,rel:a?(b-a)/Math.abs(a)*100:0}; }).filter(x=>Math.abs(x.d)>1e-9),
+      bad=pf.filter(x=>!x.good).sort((a,b)=>Math.abs(b.rel)-Math.abs(a.rel)), gd=pf.filter(x=>x.good).sort((a,b)=>Math.abs(b.rel)-Math.abs(a.rel));
+    anaCmp={ watch:bad.length?bad.map(x=>`${nm(x.m.label)} (${cmpFmt(x.m,x.a)} → ${cmpFmt(x.m,x.b)})`).join(', '):'', improve:bad[0]?`${bad[0].m.label} แย่ลง ${fmt1(Math.abs(bad[0].rel))}% — ย้อนดูสาเหตุในช่วงที่ 2`:'',
+      fix:bad.length?'ตรวจเส้นทาง/ทะเบียนที่ Delay ในช่วงที่ 2 (หัวข้อ 5–6) แล้วกำหนดผู้รับผิดชอบรายเส้นทาง':'', keep:gd.length?gd.map(x=>nm(x.m.label)).join(', ')+' ดีขึ้น — รักษาแนวปฏิบัติ':'', praise:gd[0]?`${gd[0].m.label} ดีขึ้นมากสุด ${fmt1(Math.abs(gd[0].rel))}%`:''}; }
+  const img=xdHeroImg();
   const sec=document.createElement('section'); sec.className='tab'+(wasActive?' active':''); sec.id='tab-exec';
-  sec.innerHTML=`
-  <div class="ex-hero">
-    <div><div class="ex-kicker">EXECUTIVE SUMMARY</div><h2>สรุปผลผู้บริหาร — KPI เวลาวิ่งรถ HT</h2>
-      <div class="ex-meta">ข้อมูล ${f1} – ${f2} · ${dayTxt} · ${fmt(cum.total)} เที่ยว · ${fmt(new Set(inc.map(r=>r.plate)).size)} ทะเบียน · ประมวลผลล่าสุด ${fineEsc(EXEC_STAMP)}${DAY_FILTER==='wd'?' · เฉพาะวันจันทร์–ศุกร์ (ตัด ส–อา)':''}${FINE_UPLOAD.active?' · ค่าปรับสุทธิหลังหักขอยกเว้น':''}</div></div>
-    <button id="execCaptureBtn" class="cmp-capture no-capture" type="button">📷 Caption JPG (4K)</button>
-  </div>
-  <div class="ex-sec"><h3><span class="ex-num">1</span>ภาพรวมประสิทธิภาพสะสม · ประสิทธิภาพรายวัน</h3>
-    <div class="pb-cards">${execPeriodCard('ประสิทธิภาพสะสม',`ตั้งแต่ ${f1} ถึง ${f2} · ${dayTxt}`,cum,null,true)}${execPeriodCard('ประสิทธิภาพรายวัน',`ล่าสุด ${ld.length>1?ld[0]+' – '+ld[ld.length-1]:ld[0]} · ${ld.length} วัน (วันล่าสุดย้อนหลัง 1 วัน)`,dly,cum,false)}</div></div>
-  <div class="ex-sec"><h3><span class="ex-num">2</span>แนวโน้มรายวัน — กราฟเส้น</h3><div class="panel"><div class="chart-wrap" style="height:340px;"><canvas id="exChTrend"></canvas></div></div></div>
-  <div class="ex-sec"><h3><span class="ex-num">3</span>สรุปสำหรับผู้บริหาร</h3><div class="ex-ins"><ul>${ins.map(s=>`<li>${s}</li>`).join('')}</ul></div></div>
-  <div class="ex-sec"><h3><span class="ex-num">4</span>สรุปภาพรวมวิเคราะห์แยกประเภทรถ AB / CC</h3>
-    <div class="panel"><div class="nodata-note" style="margin:0 0 10px;">%On Time / %Delay คำนวณจากฐาน “เที่ยวที่มีข้อมูล GPS” เท่านั้น (ไม่รวม No Data) · %No Data คำนวณจากเที่ยวทั้งหมด</div>
-      <div class="table-scroll"><table class="dashed ex-tbl"><thead><tr><th>ประเภท</th><th>เที่ยวทั้งหมด</th><th>เที่ยวมี GPS</th><th class="g">On Time</th><th class="r">Delay</th><th>No Data</th><th class="g">% On Time*</th><th class="r">% Delay*</th><th>% No Data</th><th>ล่าช้าเฉลี่ย (นาที)</th></tr></thead><tbody>
-      ${grpRow('AB',AB,'ab')}${grpRow('CC',CC,'cc')}</tbody><tfoot><tr><td><b>รวม</b></td><td><b>${fmt(ALL.total)}</b></td><td><b>${fmt(ALL.gps)}</b></td><td class="g"><b>${fmt(ALL.ontime)}</b></td><td class="r"><b>${fmt(ALL.delay)}</b></td><td><b>${fmt(ALL.nodata)}</b></td><td class="g"><b>${fmt1(ALL.pctOn)}%</b></td><td class="r"><b>${fmt1(ALL.pctDelay)}%</b></td><td><b>${fmt1(ALL.nodataPct)}%</b></td><td><b>${fmt1(ALL.avgDelay)}</b></td></tr></tfoot></table></div>
-      <div class="nodata-note" style="margin-top:10px;">* ฐานคำนวณ %On Time และ %Delay คือจำนวนเที่ยวที่มีข้อมูล GPS เท่านั้น (เที่ยวทั้งหมด − No Data) ตามหลักการวัดประสิทธิภาพที่ไม่ควรให้ข้อมูลที่ขาดหายไปกระทบตัวเลข KPI</div></div>
-    <div class="ex-ins" style="margin-top:12px;"><b class="lead">วิเคราะห์:</b> ${ana}</div></div>
-  <div class="ex-sec"><h3><span class="ex-num">5</span>เปรียบเทียบข้อมูลรายสัปดาห์ หรือตามช่วงที่เลือก</h3>${cmpHtml}</div>`;
+  sec.innerHTML=`<div class="xd-root">
+  <div class="xd-banner"><div class="xd-bt"><h2>สรุปผลผู้บริหาร <em>KPI เวลาวิ่งรถ HT</em></h2>
+      <div class="xd-bs">ข้อมูล ${fr0.from} – ${fr0.to} · ${dayTxt} · ${fmt(cum.total)} เที่ยว · ${fmt(nPlates)} ทะเบียน${DAY_FILTER==='wd'?' · เฉพาะ จ–ศ (ตัด ส–อา)':''}${FINE_UPLOAD.active?' · ค่าปรับสุทธิหลังหักขอยกเว้น':''}<br>ประมวลผลล่าสุด ${fineEsc(EXEC_STAMP)}</div></div>
+    <div class="xd-br"><div class="xd-badge">📅 รายงานผลการดำเนินงาน<br><small>HT Performance Dashboard</small></div>${img?`<div class="xd-truck" style="background-image:url('${img}')"></div>`:''}
+      <button id="execCaptureBtn" class="cmp-capture no-capture" type="button">📷 Caption JPG (4K)</button></div></div>
+  <div class="xd-grid">
+    <div class="s5">${xdP('📊','ภาพรวมผลการดำเนินงาน','หัวข้อ 1 · Overview',tiles+periods+xdA(anaOv))}${xdP('🚛','สรุปตามประเภทรถ AB / CC','หัวข้อ 2',tblGrp+anaGrp+xdA(anaG))}</div>
+    <div class="s7">${xdP('📍','ผลการดำเนินงานแยกตามภาค','หัวข้อ 2 · แสดงครบทุกภาค · เกณฑ์ %Delay ≤ '+(100-XD_TARGET)+'% = ผ่าน',tblReg+xdA(anaReg))}${xdP('🗺','แผนที่เส้นทางวิกฤต','หัวข้อ 2 · Infographic','<div class="th-wrap xd-map"><svg id="exSvg" viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg"></svg><div class="th-warn dl" id="exWarn"></div></div>'+xdA(anaMap))}</div>
+    <div class="s12">${xdP('📈','แนวโน้มรายวัน · รายสัปดาห์ตามปฏิทิน','หัวข้อ 3 · %On Time / %Delay รายวัน และสรุปรายสัปดาห์ แยก AB / CC',`<div class="xd-two w"><div class="xd-cv tall"><canvas id="xdChTrend"></canvas></div><div>${tblWk}<div class="xd-note sm">* สัปดาห์ที่ข้อมูลไม่ครบสัปดาห์ · ลูกศรเขียว = ดีขึ้น แดง = แย่ลง</div></div></div>${xdA(anaTr)}`)}</div>
+    <div class="s6">${xdP('🚚','ชนิดรถ','หัวข้อ 4 · เรียงตาม %Delay สูงสุด',`<div class="xd-two"><div>${tblVt}</div><div class="xd-cv sq"><canvas id="xdChVt"></canvas></div></div>${xdA(anaVt)}`)}</div>
+    <div class="s6">${xdP('💰','ค่าปรับ','หัวข้อ 5 · Top 10 ทะเบียนที่ถูกปรับสูงสุด (หลังหักไฟล์ขอยกเว้น ถ้ามี)',fineTiles+tblFine+xdA(anaFine))}</div>
+    <div class="s6">${xdP('🔎','รายทะเบียน Delay สูงสุด','หัวข้อ 6 · Top 10 (เที่ยวมี GPS ≥ 5)',tblPl+xdA(anaPl))}</div>
+    <div class="s6">${xdP('🏢','ประสิทธิภาพแยกเจ้าของรถ','หัวข้อ 7 · เรียงตาม %Delay สูงสุด',tblOw+xdA(anaOw))}</div>
+    <div class="s7">${xdP('⚖','เปรียบเทียบตามช่วงเวลาที่เลือก','หัวข้อ 8 · ช่วงที่ 1 vs ช่วงที่ 2',cmpHtml+xdA(anaCmp))}</div>
+    <div class="s5">${xdP('🎯','สรุปผล','ประเด็นสำคัญและจุดวิกฤต',`<div class="xd-big">${big}</div><ul class="xd-crit">${crit.map(c=>`<li>${c}</li>`).join('')}</ul>`,'sum')}</div>
+  </div></div>`;
   document.getElementById('mainArea').appendChild(sec);
-  /* กราฟแนวโน้มรายวัน (เส้น) */
+  /* ---- กราฟ ---- */
   const byDay={}; inc.forEach(r=>{ if(!r.opDateStr) return; const o=byDay[r.opDateStr]||(byDay[r.opDateStr]={on:0,dl:0}); if(r.result_cat==='On Time') o.on++; else if(r.result_cat==='Delay') o.dl++; });
-  const labels=days.map(d=>{ const iso=thaiToISO(d), wd=EXEC_WD[new Date(iso+'T00:00:00Z').getUTCDay()]; return `${d.slice(0,5)} (${wd})`; });
+  const lab=days.map(d=>{ const iso=thaiToISO(d); return `${d.slice(0,5)} (${EXEC_WD[new Date(iso+'T00:00:00Z').getUTCDay()]})`; });
   const pOn=days.map(d=>{ const o=byDay[d]||{on:0,dl:0}, g=o.on+o.dl; return g?+(o.on/g*100).toFixed(1):null; }), pDl=days.map(d=>{ const o=byDay[d]||{on:0,dl:0}, g=o.on+o.dl; return g?+(o.dl/g*100).toFixed(1):null; });
-  if(charts.exChTrend) charts.exChTrend.destroy();
-  const gC=cssv('--green-strong')||'#2E8B3E', rC=cssv('--red-strong')||'#D6423C', ink=cssv('--ink');
-  const ln=(n,data,c,pos)=>({label:n,data,borderColor:c,backgroundColor:c,tension:.35,borderWidth:3.5,pointRadius:4.5,pointBackgroundColor:'#fff',pointBorderColor:c,pointBorderWidth:2,datalabels:dl(v=>v==null?'':fmt1(v)+'%',{align:pos,anchor:pos==='top'?'end':'start',color:c,offset:6})});
-  charts.exChTrend=new Chart(document.getElementById('exChTrend'),{type:'line',data:{labels,datasets:[ln('%On Time',pOn,gC,'top'),ln('%Delay',pDl,rC,'bottom')]},
-    options:{animation:false,responsive:true,maintainAspectRatio:false,layout:{padding:{top:14,right:18,bottom:6}},plugins:{legend:{labels:{color:ink,usePointStyle:true}}},
-      scales:{x:{ticks:{color:ink,maxRotation:40,font:{size:13}},grid:{display:false}},y:{min:0,max:100,ticks:{color:ink,stepSize:20},grid:{color:cssv('--line')}}}}});
-  if(cmpOk) execBarChart('exChCmp',['%On Time','%Delay'],[A.pctOn,A.pctDelay],[B.pctOn,B.pctDelay],(v,i,p)=>`${fmt1(v)}%\n(${fmt([[A,B][p].ontime,[A,B][p].delay][i])} เที่ยว)`);
+  const mk=(id,cfg)=>{ if(charts[id]) charts[id].destroy(); const el=document.getElementById(id); if(el) charts[id]=new Chart(el,cfg); };
+  const gC='#1E9E57', rC='#D6423C', ln=(n,data,c,pos)=>({label:n,data,borderColor:c,backgroundColor:c,tension:.35,borderWidth:3.5,pointRadius:4.5,pointBackgroundColor:'#fff',pointBorderColor:c,pointBorderWidth:2,datalabels:dl(v=>v==null?'':fmt1(v)+'%',{align:pos,anchor:pos==='top'?'end':'start',color:c,offset:6})});
+  const ax={ticks:{color:XD_INK,font:{size:12}},grid:{display:false}}, ay={ticks:{color:XD_INK},grid:{color:XD_GRID}};
+  mk('xdChTrend',{type:'line',data:{labels:lab,datasets:[ln('%On Time',pOn,gC,'top'),ln('%Delay',pDl,rC,'bottom')]},options:{animation:false,responsive:true,maintainAspectRatio:false,layout:{padding:{top:14,right:16}},plugins:{legend:{labels:{color:XD_INK,usePointStyle:true}},trendArrows:{ink:XD_INK}},scales:{x:{...ax,ticks:{...ax.ticks,maxRotation:45}},y:{...ay,min:0,max:100,ticks:{color:XD_INK,stepSize:20}}}}});
+  const top=vts.filter(v=>v.dl>0), pal=['#1F5FD6','#E2762B','#1E9E57','#D6423C','#8B5CF6','#0EA5A4','#94A3B8'], vtl=top.slice(0,6).map(v=>v.k), vtd=top.slice(0,6).map(v=>v.dl), rest=top.slice(6).reduce((a,v)=>a+v.dl,0);
+  if(rest){ vtl.push('อื่นๆ'); vtd.push(rest); }
+  mk('xdChVt',{type:'doughnut',data:{labels:vtl,datasets:[{data:vtd,backgroundColor:pal.slice(0,vtl.length),borderColor:'#fff',borderWidth:2,datalabels:dl((v,c)=>{ const t=c.dataset.data.reduce((a,b)=>a+b,0); return t?Math.round(v/t*100)+'%':''; },{color:'#fff',font:{size:13,weight:'800'}})}]},options:{animation:false,responsive:true,maintainAspectRatio:false,cutout:'48%',plugins:{legend:{position:'bottom',labels:{color:XD_INK,font:{size:11},boxWidth:12}},title:{display:true,text:'สัดส่วนเที่ยว Delay ตามชนิดรถ',color:XD_INK,font:{size:13,weight:'700'}}}}});
+  if(cmpOk) mk('xdChCmp',{type:'bar',data:{labels:['%On Time','%Delay'],datasets:[{label:'ช่วงที่ 1',data:[A.pctOn,A.pctDelay],backgroundColor:'#1F5FD6',borderRadius:8,maxBarThickness:60,datalabels:dl((v,c)=>`${fmt1(v)}%\n(${fmt([A.ontime,A.delay][c.dataIndex])} เที่ยว)`,{anchor:'end',align:'end',textAlign:'center',color:XD_INK})},{label:'ช่วงที่ 2',data:[B.pctOn,B.pctDelay],backgroundColor:'#E2762B',borderRadius:8,maxBarThickness:60,datalabels:dl((v,c)=>`${fmt1(v)}%\n(${fmt([B.ontime,B.delay][c.dataIndex])} เที่ยว)`,{anchor:'end',align:'end',textAlign:'center',color:XD_INK})}]},options:{animation:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:XD_INK}},trendArrows:{mode:'pair',ink:XD_INK}},scales:{x:ax,y:{...ay,beginAtZero:true,max:Math.max(A.pctOn,B.pctOn,A.pctDelay,B.pctDelay,1)*1.35}}}});
+  thDraw('ex','dl');
   document.getElementById('execCaptureBtn').addEventListener('click',captureExecJPG);
 }
 function captureExecJPG(){
   const sec=document.getElementById('tab-exec'), btn=document.getElementById('execCaptureBtn'); if(!sec) return;
   const w=sec.getBoundingClientRect().width||1360, sc=Math.min(4,Math.max(2,3840/w)), t=btn.textContent;
   btn.textContent='⏳ กำลังสร้างภาพ 4K...'; btn.disabled=true;
-  const run=s=>html2canvas(sec,{backgroundColor:cssv('--bg'),scale:s,useCORS:true,logging:false,ignoreElements:el=>el.classList&&el.classList.contains('no-capture')});
-  run(sc).catch(()=>run(2)).then(c=>{ const a=document.createElement('a'); a.download='HT_สรุปผลผู้บริหาร_4K.jpg'; a.href=c.toDataURL('image/jpeg',0.95); a.click(); btn.textContent=t; btn.disabled=false; })
+  const run=s=>html2canvas(sec,{backgroundColor:'#E6F0FF',scale:s,useCORS:true,logging:false,ignoreElements:el=>el.classList&&el.classList.contains('no-capture')});
+  run(sc).catch(()=>run(2)).then(c=>{ const a=document.createElement('a'); a.download='HT_สรุปผลผู้บริหาร_Dashboard_4K.jpg'; a.href=c.toDataURL('image/jpeg',0.95); a.click(); btn.textContent=t; btn.disabled=false; })
     .catch(e=>{ alert('สร้างภาพไม่สำเร็จ: '+e.message); btn.textContent=t; btn.disabled=false; });
 }
 if(typeof TAB_REFRESH_FNS!=='undefined') TAB_REFRESH_FNS.exec=()=>buildExecTab(true);
