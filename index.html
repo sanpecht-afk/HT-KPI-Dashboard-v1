@@ -227,6 +227,36 @@ body header.topbar .controls input::placeholder{color:#5A6B86;}
 .xd-ar.watch span{color:#C0262D;} .xd-ar.improve span{color:#D9691A;} .xd-ar.fix span{color:#0A3B9A;} .xd-ar.keep span{color:#157A3E;} .xd-ar.praise span{color:#B8860B;}
 .xd-ar.watch{background:#FFF5F5;} .xd-ar.improve{background:#FFF8EE;} .xd-ar.fix{background:#F1F6FF;} .xd-ar.keep{background:#F1FBF4;} .xd-ar.praise{background:#FFFBEA;}
 @media (max-width:700px){ .xd-ar{grid-template-columns:1fr; gap:2px;} }
+/* ===== เลือกช่วงวันที่ ===== */
+.rangesel{display:flex; align-items:flex-end; gap:8px; flex-wrap:wrap; padding:8px 12px; border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:var(--shadow);}
+.rangesel .daysel-lab{align-self:center;}
+.rangesel .rg{display:flex; flex-direction:column; gap:2px;} .rangesel .rg small{font-size:11px; font-weight:700; color:var(--muted);}
+.rangesel input[type=date]{padding:7px 10px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink); font:inherit; font-size:13.5px; font-weight:600; min-width:150px; color-scheme:light;}
+[data-theme="dark"] .rangesel input[type=date]{color-scheme:dark;}
+.rangesel input[type=date]:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(226,118,43,.2);}
+.rg-sep{align-self:center; font-weight:800; color:var(--muted); padding-bottom:2px;}
+.content-col .camera-bar .rgb{border-radius:11px; padding:9px 16px; font-size:13.5px; font-weight:800; cursor:pointer; border:2px solid transparent; transition:all .15s ease;}
+.content-col .camera-bar .rgb.apply{background:linear-gradient(135deg,#1F5FD6,#3FA9FF); color:#fff; box-shadow:0 5px 14px rgba(31,95,214,.35);} .content-col .camera-bar .rgb.apply:hover{filter:brightness(1.08); transform:translateY(-1px);}
+.content-col .camera-bar .rgb.reset{background:transparent; color:var(--accent); border-color:var(--accent);} .content-col .camera-bar .rgb.reset:hover{background:rgba(226,118,43,.12);}
+.rangesel.on{border-color:#1F5FD6; box-shadow:0 0 0 3px rgba(31,95,214,.18), var(--shadow);}
+/* ===== ซ่อน/แสดงแถบควบคุม ===== */
+.content-col .camera-bar .bar-toggle{margin-right:auto; border-radius:999px; padding:8px 16px; font-size:13px; font-weight:800; cursor:pointer; background:var(--surface); color:var(--ink); border:1.5px solid var(--line); box-shadow:var(--shadow); transition:all .15s ease;}
+.content-col .camera-bar .bar-toggle:hover{border-color:var(--accent); color:var(--accent); transform:translateY(-1px);}
+.bar-sum{display:none; font-size:13px; font-weight:700; color:var(--ink); padding:6px 14px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); animation:barfade .2s ease;}
+@keyframes barfade{from{opacity:0; transform:translateY(-4px);} to{opacity:1; transform:none;}}
+body.bar-hidden .bar-sum{display:inline-block;}
+body.bar-hidden #periodBar{display:none!important;}
+body.bar-hidden .camera-bar .rangesel, body.bar-hidden .camera-bar .daysel{display:none;}
+.camera-bar .rangesel, .camera-bar .daysel, #periodBar{animation:barfade .2s ease;}
+/* ===== ช่วงข้อมูลที่ใช้ (แสดงบนทุกชีท) + ปรับแถบเลือกช่วงวันที่ให้กะทัดรัด ===== */
+.rangechip{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 14px; padding:9px 14px; border-radius:14px; border:1px solid var(--line); border-left:6px solid #1F5FD6; background:var(--surface); box-shadow:var(--shadow); font-size:14px; line-height:1.5;}
+.rangechip .rc-ico{font-size:18px;} .rangechip b{color:var(--ink);} .rangechip .rc-sel{font-style:normal; margin-left:8px; padding:2px 10px; border-radius:99px; font-size:12px; font-weight:800; color:#fff; background:linear-gradient(135deg,#1F5FD6,#3FA9FF);}
+.rangechip .rc-btn{margin-left:auto; border:1.5px solid #1F5FD6; background:transparent; color:#1F5FD6; border-radius:99px; padding:6px 14px; font-weight:800; cursor:pointer; font-size:13px;} .rangechip .rc-btn:hover{background:rgba(31,95,214,.12);}
+[data-theme="dark"] .rangechip .rc-btn{color:#7FB2FF; border-color:#5A9BFF;}
+.rangesel{gap:8px 12px;} .rangesel input[type=date]{min-width:132px; padding:6px 9px;} .rangesel .rg{gap:1px;}
+.rg-th{font-style:normal; font-size:12px; font-weight:800; color:var(--accent); min-height:16px;}
+.rg-btns{display:flex; gap:8px; align-items:flex-end; flex-wrap:nowrap; align-self:flex-end;}
+.rangesel.flash{animation:rgflash 1.4s ease;} @keyframes rgflash{0%,100%{box-shadow:var(--shadow);} 30%,70%{box-shadow:0 0 0 5px rgba(63,169,255,.55), var(--shadow);}}
 /* Dark theme: พื้นหลังน้ำเงินเข้มไล่โทนไปเทาดำ */
 [data-theme="dark"] body, body[data-theme="dark"]{
   background: linear-gradient(165deg, #0D2347 0%, #0B1A33 30%, #0E1524 60%, #0A0C11 100%) fixed;
@@ -594,6 +624,12 @@ footer.note{max-width:1360px; margin:24px auto 60px; padding:0 24px; color:var(-
   <div class="content-col">
     <div id="periodBar" class="period-bar"></div>
     <div class="camera-bar">
+      <button type="button" class="bar-toggle" id="barToggle" aria-expanded="true" title="ซ่อน/แสดงแถบควบคุมข้อมูล เพื่อเพิ่มพื้นที่หน้าจอ">▲ ซ่อนแถบควบคุม</button><span class="bar-sum" id="barSum"></span>
+      <div class="rangesel" id="rangeSel"><span class="daysel-lab">📅 ช่วงวันที่</span>
+        <label class="rg"><small>เริ่มต้น</small><input type="date" id="rgFrom"><em class="rg-th" id="rgFromTh"></em></label><span class="rg-sep">ถึง</span>
+        <label class="rg"><small>สิ้นสุด</small><input type="date" id="rgTo"><em class="rg-th" id="rgToTh"></em></label>
+        <div class="rg-btns"><button type="button" class="rgb apply" id="rgApply" title="ประมวลผลทุกชีทตามช่วงวันที่ที่เลือก">▶ ประมวลผล</button>
+        <button type="button" class="rgb reset" id="rgReset" title="กลับไปใช้ข้อมูลทั้งไฟล์">🔄 ทั้งไฟล์</button></div></div>
       <div class="daysel" id="daySel"><span class="daysel-lab">ข้อมูลที่เลือก</span>
         <button type="button" class="dsb wd" data-d="wd" title="ประมวลผลเฉพาะวันจันทร์–ศุกร์ ตัดข้อมูลวันเสาร์และวันอาทิตย์ออก">1. ข้อมูลเฉพาะ จ-ศ</button>
         <button type="button" class="dsb all on" data-d="all" title="ประมวลผลข้อมูลทุกวัน ไม่ตัดข้อมูลออก">2. ข้อมูลทุกวัน จ-อา</button>
@@ -655,6 +691,7 @@ DATA.trip_details.forEach((t,i)=>{ t._id = i; });
    ล่าช้า > 30 นาที = Delay | ล่าช้า 0–30 นาที หรือมาก่อนเวลา = On Time | ไม่มีค่า = No Data
    ค่าปรับ: เริ่มนับเมื่อล่าช้า > 30 นาที (31–60 = 500 บาท, > 60 = 2,000 บาท) · ล่าช้า 1–30 นาที ไม่มีค่าปรับ */
 var DAY_FILTER='all';
+var RANGE_FILTER={from:'',to:''};   // ช่วงวันที่ที่เลือก (ตามวันที่ในไฟล์) ว่าง = ทั้งไฟล์
 var FINE_UPLOAD = {active:false,fileName:'',uploadedAt:'',rows:[],map:new Map(),fmap:new Map(),byPlate:{},matched:new Set(),blank:0};
 const DELAY_THRESHOLD_MIN = 30;
 let LOGIC_COMPARE = null;
@@ -667,7 +704,7 @@ function classifyByDiff(diffMin){
    ปรับเที่ยวที่ค่าปรับสูงสุดเพียงเที่ยวเดียว เที่ยวอื่นยังเป็น Delay แต่ค่าปรับ = 0 (เก็บยอดตามเกณฑ์ไว้ใน fine_raw) */
 var __ufSig=null, __ufSet=null;
 function universeFines(){
-  const sig=[LAST_PARSED_LEGS, EXCLUDED_ROUTE_CODES, DAY_FILTER, LAST_PARSED_LEGS.length, FINE_UPLOAD.active?(FINE_UPLOAD.uploadedAt+'|'+FINE_UPLOAD.rows.length):'-'];
+  const sig=[LAST_PARSED_LEGS, EXCLUDED_ROUTE_CODES, DAY_FILTER, RANGE_FILTER.from+'|'+RANGE_FILTER.to, LAST_PARSED_LEGS.length, FINE_UPLOAD.active?(FINE_UPLOAD.uploadedAt+'|'+FINE_UPLOAD.rows.length):'-'];
   if(__ufSig && __ufSig.every((v,i)=>v===sig[i])) return __ufSet;
   const uni=includedLegs(), best=new Map(), key=r=>normPlateJS(r.plate)+'|'+(r.opDateStr||'');
   uni.forEach(r=>{ r.fine_raw=r.result_cat==='Delay'?fineOfJS(r.delay_min):0; r.fine=r.fine_raw; r.fine_sys=r.fine_raw; r.fine_wv=0; r.fine_req=''; r.fine_reqdate='';
@@ -1082,6 +1119,7 @@ TABS.forEach(t=>{
 });
 function switchTab(id){
   if(id==='exec' && typeof buildExecTab==='function') buildExecTab(true);
+  if(typeof injectRangeChips==='function') injectRangeChips();
   state.tab = id;
   document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===id));
   document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('active', s.id==='tab-'+id));
@@ -1360,7 +1398,7 @@ function processTripWorkbook(workbook, fileName){
 
   // cache the FULL parsed leg set (before route exclusion) so a future "เส้นทางยกเว้น" upload
   // can re-filter and rebuild live without needing the trip file re-uploaded
-  LAST_PARSED_LEGS = ROWS.slice();
+  LAST_PARSED_LEGS = ROWS.slice(); RANGE_FILTER = {from:'',to:''};
   LAST_PARSED_META = {rawRowCount, fileName};
 
   const preExclCount = ROWS.length;
@@ -1372,7 +1410,7 @@ function processTripWorkbook(workbook, fileName){
 
 function buildAggregatesFromLegs(ROWS, rawRowCount, fileName, excludedRows){
   excludedRows = excludedRows || [];
-  if(DAY_FILTER==='wd'){ ROWS=ROWS.filter(dayKeep); excludedRows=excludedRows.filter(dayKeep); }  // ตัดวันเสาร์-อาทิตย์
+  if(DAY_FILTER==='wd'||RANGE_FILTER.from||RANGE_FILTER.to){ ROWS=ROWS.filter(dayKeep); excludedRows=excludedRows.filter(dayKeep); }  // ตัดวันเสาร์-อาทิตย์
   applyOncePerDayFine(ROWS); // 1 ครั้งต่อทะเบียนต่อวัน
   const routeExcludedCount = excludedRows.length;
 
@@ -2077,6 +2115,24 @@ function drawRouteTop20Chart(){
     ctx.fillStyle=col; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(txt,x,y+.5); ctx.restore(); return w;
   }
   const pctChg=(a,b)=>(a==null||b==null||!isFinite(a)||!isFinite(b)||a===0)?null:(b-a)/Math.abs(a)*100;
+  /* ---------- แท่งแนวตั้ง: ตัวเลข/% ตั้งตรงปลายแท่งทุกแท่ง ไม่บังกัน ---------- */
+  const isVBar=c=>c.config.type==='bar' && c.options.indexAxis!=='y' && !(c.options.scales&&((c.options.scales.x&&c.options.scales.x.stacked)||(c.options.scales.y&&c.options.scales.y.stacked)));
+  function vbarLabels(chart){
+    const light=!!(chart.options.plugins&&chart.options.plugins.trendArrows&&chart.options.plugins.trendArrows.ink);
+    let dark=false; if(!light){ const q=rgba(css('--bg','#ffffff')); dark=(0.299*q[0]+0.587*q[1]+0.114*q[2])<110; }
+    chart.data.datasets.forEach(d=>{
+      const old=d.datalabels||{}, f=old.formatter;
+      const bg=typeof d.backgroundColor==='string'?d.backgroundColor:(Array.isArray(d.backgroundColor)&&typeof d.backgroundColor[0]==='string'?d.backgroundColor[0]:null);
+      const el=c=>c.chart.getDatasetMeta(c.datasetIndex).data[c.dataIndex];
+      d.datalabels=Object.assign({},old,{
+        display:c=>{ const e=el(c); return (e&&e.width>=14)?true:'auto'; },
+        rotation:-90, anchor:'end', align:'end', textAlign:'start', offset:12, clamp:false, clip:false,
+        font:c=>{ const e=el(c), w=e?e.width:20; return {size:Math.max(10,Math.min(14,Math.round(w*.62))),weight:'800'}; },
+        color:bg?(dark?shade(bg,1.45):shade(bg,.7)):old.color,
+        formatter:(v,c)=>{ let s=f?f(v,c):(Number.isInteger(v)?fmt(v):fmt1(v)); if(typeof s==='string'&&s.indexOf('\n')>=0) s=s.split('\n')[0]; return s; }
+      });
+    });
+  }
   /* ---------- ปลั๊กอิน ---------- */
   Chart.register({
     id:'pro3d',
@@ -2085,7 +2141,19 @@ function drawRouteTop20Chart(){
       const o=chart.options, L=o.layout||(o.layout={}); let p=L.padding; if(typeof p!=='object'||p==null){ const v=p||0; p={top:v,right:v,bottom:v,left:v}; }
       const m=tmode(chart), nr=m==='seq'?Math.min(4,(chart.data.datasets||[]).length):0;
       p.top=Math.max(p.top||0,(m==='pair'?78:0)+(t==='bar'?14:0)+((t==='line'||t==='bar')?10:0));
-      p.right=Math.max(p.right||0,t==='bar'?22:10); p.bottom=Math.max(p.bottom||0,(t==='pie'||t==='doughnut')?20:4,nr?nr*27+10:0); L.padding=p;
+      p.right=Math.max(p.right||0,t==='bar'?22:10); p.bottom=Math.max(p.bottom||0,(t==='pie'||t==='doughnut')?20:4,nr?nr*27+10:0); L.padding=p; if(isVBar(chart)) vbarLabels(chart);
+    }),
+    /* เพิ่มที่ว่างเหนือแท่งสูงสุด ให้ตัวเลขแนวตั้งพอดีและไม่ชนขอบ/คำอธิบายกราฟ */
+    afterUpdate:safe(function(chart){
+      if(!isVBar(chart)||chart.$hrBusy) return; const y=chart.scales&&chart.scales.y; if(!y||!chart.chartArea) return;
+      const H=chart.chartArea.bottom-chart.chartArea.top; if(H<90) return;
+      const ctx=chart.ctx; ctx.save(); ctx.font='800 13px sans-serif'; let wmax=0, mx=-Infinity;
+      chart.data.datasets.forEach((d,di)=>{ if(chart.isDatasetVisible(di)===false) return; const f=d.datalabels&&d.datalabels.formatter;
+        (d.data||[]).forEach((v,j)=>{ if(v==null||!isFinite(v)) return; if(v>mx) mx=v; let s=''; try{ s=f?f(v,{chart,dataIndex:j,datasetIndex:di,dataset:d}):String(v); }catch(e){ s=String(v); }
+          s=String(s==null?'':s).split('\n')[0]; wmax=Math.max(wmax,ctx.measureText(s).width); }); });
+      ctx.restore(); chart.$lblW=wmax; const mn=y.min; if(!isFinite(mx)||mx<=mn) return;
+      const need=Math.min(H*.5,wmax+28), want=mn+(mx-mn)*H/(H-need); if(y.max>=want-1e-9) return;
+      chart.$hrBusy=true; try{ chart.options.scales.y.max=want; chart.update('none'); } finally{ chart.$hrBusy=false; }
     }),
     /* ฐาน/ความลึกก่อนวาดชุดข้อมูล */
     beforeDatasetsDraw:safe(function(chart){
@@ -2142,7 +2210,7 @@ function drawRouteTop20Chart(){
         const m0=chart.getDatasetMeta(0), m1=chart.getDatasetMeta(1); if(chart.isDatasetVisible(0)===false||chart.isDatasetVisible(1)===false) return;
         labels.forEach((lb,i)=>{ const a=m0.data[i], b=m1.data[i]; if(!a||!b) return; const pc=pctChg(ds[0].data[i],ds[1].data[i]); if(pc==null) return;
           const ta=a.getProps(['x','y','base'],true), tb=b.getProps(['x','y','base'],true), top=Math.min(ta.y,tb.y);
-          badge(ctx,(ta.x+tb.x)/2,Math.max(chart.chartArea.top-8,top-58),pc,pol(lb),'full'); });
+          badge(ctx,(ta.x+tb.x)/2,Math.max(chart.chartArea.top-8,top-((chart.$lblW||40)+40)),pc,pol(lb),'full'); });
         return; }
       const xs=chart.scales.x; if(!xs) return; let row=0;
       ds.forEach((d,di)=>{ if(chart.isDatasetVisible(di)===false||row>=4) return; const meta=chart.getDatasetMeta(di), P=pol(d.label), pts=meta.data, y=xs.bottom+18+row*27,
@@ -3876,22 +3944,31 @@ function isExcludedRow(r){
 }
 var __frCache=null;
 function fileRangeInfo(){
-  if(!LAST_PARSED_LEGS||!LAST_PARSED_LEGS.length) return {from:DATA.meta.date_from,to:DATA.meta.date_to,days:'',isoFrom:'',isoTo:''};
-  if(__frCache && __frCache.ref===LAST_PARSED_LEGS && __frCache.n===LAST_PARSED_LEGS.length) return __frCache;
-  let mn=null, mx=null;   // ช่วงวันที่ของไฟล์ที่อัปโหลด: วันที่ปฏิทินของทุกแถว (รวมเส้นทางยกเว้น/เสาร์-อาทิตย์)
-  LAST_PARSED_LEGS.forEach(r=>{ const s=r.calDateStr||r.opDateStr; if(!s) return; let iso; try{ iso=thaiToISO(s); }catch(e){ return; }
-    if(!/^\d{4}-\d\d-\d\d$/.test(iso)) return; if(mn===null||iso<mn) mn=iso; if(mx===null||iso>mx) mx=iso; });
-  if(!mn) return {from:DATA.meta.date_from,to:DATA.meta.date_to,days:'',isoFrom:'',isoTo:''};
-  return (__frCache={ref:LAST_PARSED_LEGS, n:LAST_PARSED_LEGS.length, from:isoToThai(mn), to:isoToThai(mx), isoFrom:mn, isoTo:mx, days:Math.round((new Date(mx+'T00:00:00Z')-new Date(mn+'T00:00:00Z'))/864e5)+1});
+  const empty={from:DATA.meta.date_from,to:DATA.meta.date_to,days:'',isoFrom:'',isoTo:'',fullFrom:'',fullTo:'',fullIsoFrom:'',fullIsoTo:'',sel:false};
+  if(!LAST_PARSED_LEGS||!LAST_PARSED_LEGS.length) return empty;
+  if(!(__frCache && __frCache.ref===LAST_PARSED_LEGS && __frCache.n===LAST_PARSED_LEGS.length)){
+    let mn=null, mx=null;   // ช่วงวันที่ของไฟล์ที่อัปโหลด: วันที่ปฏิทินของทุกแถว (รวมเส้นทางยกเว้น/เสาร์-อาทิตย์)
+    LAST_PARSED_LEGS.forEach(r=>{ const d=fileDateISO(r); if(!d) return; if(mn===null||d<mn) mn=d; if(mx===null||d>mx) mx=d; });
+    __frCache={ref:LAST_PARSED_LEGS, n:LAST_PARSED_LEGS.length, mn, mx};
+  }
+  const mn=__frCache.mn, mx=__frCache.mx; if(!mn) return empty;
+  let a=mn, b=mx; if(RANGE_FILTER.from && RANGE_FILTER.from>a) a=RANGE_FILTER.from; if(RANGE_FILTER.to && RANGE_FILTER.to<b) b=RANGE_FILTER.to; if(a>b){ a=mn; b=mx; }
+  const nd=(x,y)=>Math.round((new Date(y+'T00:00:00Z')-new Date(x+'T00:00:00Z'))/864e5)+1;
+  return {from:isoToThai(a), to:isoToThai(b), days:nd(a,b), isoFrom:a, isoTo:b, fullFrom:isoToThai(mn), fullTo:isoToThai(mx), fullIsoFrom:mn, fullIsoTo:mx, sel:(a!==mn||b!==mx)};
 }
-function fileRangeText(){ const f=fileRangeInfo(); return f.from+' – '+f.to; }
+function fileRangeText(){ const f=fileRangeInfo(); return f.from+' – '+f.to+(f.sel?' (ช่วงที่เลือก)':''); }
 function fileDateISO(r){
   if(r._fd!==undefined) return r._fd;
   const s=r.calDateStr||r.opDateStr; let v=''; if(s){ try{ v=thaiToISO(s); }catch(e){ v=''; } if(!/^\d{4}-\d\d-\d\d$/.test(v)) v=''; }
   return (r._fd=v);
 }
 function isWeekdayRow(r){ const iso=fileDateISO(r); if(!iso) return true; const d=new Date(iso+'T00:00:00Z').getUTCDay(); return d!==0&&d!==6; }
-function dayKeep(r){ return DAY_FILTER!=='wd' || isWeekdayRow(r); }
+function inRangeRow(r){
+  if(!RANGE_FILTER.from && !RANGE_FILTER.to) return true;
+  const d=fileDateISO(r); if(!d) return true;
+  return !(RANGE_FILTER.from && d<RANGE_FILTER.from) && !(RANGE_FILTER.to && d>RANGE_FILTER.to);
+}
+function dayKeep(r){ return (DAY_FILTER!=='wd' || isWeekdayRow(r)) && inRangeRow(r); }
 function includedLegs(){ return LAST_PARSED_LEGS.filter(r=>!(isExcludedRow(r)) && dayKeep(r)); }
 function legStats(rows){
   applyOncePerDayFine(rows);
@@ -3902,12 +3979,12 @@ function legStats(rows){
 }
 function getPeriodStats(){
   const ps=__periodStats;
-  if(ps && ps.ref===LAST_PARSED_LEGS && ps.n===LAST_PARSED_LEGS.length && ps.exset===EXCLUDED_ROUTE_CODES && ps.day===DAY_FILTER) return ps;
+  if(ps && ps.ref===LAST_PARSED_LEGS && ps.n===LAST_PARSED_LEGS.length && ps.exset===EXCLUDED_ROUTE_CODES && ps.day===DAY_FILTER && ps.rg===RANGE_FILTER.from+'|'+RANGE_FILTER.to) return ps;
   const inc = includedLegs();
   const days = Array.from(new Set(inc.map(r=>r.opDateStr).filter(Boolean))).sort((a,b)=>parseThaiDMY(a).localeCompare(parseThaiDMY(b)));
   const fdays = Array.from(new Set(inc.map(fileDateISO).filter(Boolean))).sort(), latestISO = fdays.slice(-2), ls = new Set(latestISO);
   const cum = legStats(inc), daily = legStats(inc.filter(r=>ls.has(fileDateISO(r))));
-  return (__periodStats = {ref:LAST_PARSED_LEGS, n:LAST_PARSED_LEGS.length, exset:EXCLUDED_ROUTE_CODES, day:DAY_FILTER, days, fdays, latestISO, latestDays:latestISO.map(isoToThai), cum, daily});
+  return (__periodStats = {ref:LAST_PARSED_LEGS, n:LAST_PARSED_LEGS.length, exset:EXCLUDED_ROUTE_CODES, day:DAY_FILTER, rg:RANGE_FILTER.from+'|'+RANGE_FILTER.to, days, fdays, latestISO, latestDays:latestISO.map(isoToThai), cum, daily});
 }
 function applyPeriodMode(mode, force){
   if((!force && mode===PERIOD_MODE) || !LAST_PARSED_LEGS) return;
@@ -4464,13 +4541,53 @@ function setDayFilter(d){
 function updateDaySelUI(){
   const box=document.getElementById('daySel'); if(!box||!LAST_PARSED_LEGS) return;
   box.querySelectorAll('.dsb').forEach(b=>{ const on=b.dataset.d===DAY_FILTER; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
-  const base=LAST_PARSED_LEGS.filter(r=>!isExcludedRow(r)), keep=base.filter(isWeekdayRow).length, info=document.getElementById('daySelInfo');
-  if(info) info.innerHTML=DAY_FILTER==='wd'?`ใช้ <b>${fmt(keep)}</b> เที่ยว · ตัดข้อมูลวันเสาร์–อาทิตย์ <b>${fmt(base.length-keep)}</b> เที่ยว`:`ใช้ข้อมูลทุกวัน <b>${fmt(base.length)}</b> เที่ยว`;
+  const f=fileRangeInfo(), base=LAST_PARSED_LEGS.filter(r=>!isExcludedRow(r)&&inRangeRow(r)), keep=base.filter(r=>DAY_FILTER!=='wd'||isWeekdayRow(r)).length, info=document.getElementById('daySelInfo');
+  const rg=document.getElementById('rangeSel'), a=document.getElementById('rgFrom'), b=document.getElementById('rgTo');
+  if(a&&b&&f.fullIsoFrom){ a.min=b.min=f.fullIsoFrom; a.max=b.max=f.fullIsoTo; a.value=f.isoFrom; b.value=f.isoTo; }
+  if(rg) rg.classList.toggle('on',!!f.sel);
+  const th=(id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v?'พ.ศ. '+isoToThai(v):''; }; th('rgFromTh',a&&a.value); th('rgToTh',b&&b.value);
+  const bs=document.getElementById('barSum'); if(bs) bs.textContent=(DAY_FILTER==='wd'?'เฉพาะ จ-ศ':'ทุกวัน จ-อา')+' · '+f.from+' – '+f.to+' · '+fmt(keep)+' เที่ยว'+(f.sel?' · ช่วงที่เลือก':'');
+  window.__rangeChipHtml=`<span class="rc-ico">📅</span><span>ช่วงข้อมูลที่ใช้ <b>${f.from} – ${f.to}</b> (${f.days} วัน)${f.sel?'<em class="rc-sel">เลือกช่วงเอง</em>':' · ทั้งไฟล์'}</span><span>· <b>${DAY_FILTER==='wd'?'เฉพาะ จ-ศ':'ทุกวัน จ-อา'}</b> · ${fmt(keep)} เที่ยว</span><button type="button" class="rc-btn">เปลี่ยนช่วงวันที่ ▸</button>`;
+  if(info) info.innerHTML=`ใช้ <b>${fmt(keep)}</b> เที่ยว · ช่วง <b>${f.from} – ${f.to}</b> (${f.days} วัน)${f.sel?' · เลือกจากไฟล์ '+f.fullFrom+' – '+f.fullTo:''}${DAY_FILTER==='wd'?' · ตัดเสาร์–อาทิตย์ <b>'+fmt(base.length-keep)+'</b> เที่ยว':''}`;
+  injectRangeChips();
+}
+function injectRangeChips(){
+  if(!LAST_PARSED_LEGS||!window.__rangeChipHtml) return;
+  document.querySelectorAll('section.tab').forEach(s=>{
+    let c=[...s.children].find(x=>x.classList&&x.classList.contains('rangechip'));
+    if(!c){ c=document.createElement('div'); c.className='rangechip'; s.insertBefore(c,s.firstChild); c.addEventListener('click',e=>{ if(e.target.closest('.rc-btn')) focusRangeControls(); }); }
+    c.innerHTML=window.__rangeChipHtml; });
+}
+function focusRangeControls(){
+  if(document.body.classList.contains('bar-hidden')){ const t=document.getElementById('barToggle'); if(t) t.click(); }
+  try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){}
+  const rs=document.getElementById('rangeSel'); if(rs){ rs.classList.remove('flash'); void rs.offsetWidth; rs.classList.add('flash'); const i=document.getElementById('rgFrom'); if(i) i.focus({preventScroll:true}); }
+}
+function applyRange(reset){
+  const f=fileRangeInfo(); if(!f.fullIsoFrom) return;
+  let a=document.getElementById('rgFrom').value||f.fullIsoFrom, b=document.getElementById('rgTo').value||f.fullIsoTo;
+  if(reset){ a=f.fullIsoFrom; b=f.fullIsoTo; }
+  if(a>b){ const t=a; a=b; b=t; } if(a<f.fullIsoFrom) a=f.fullIsoFrom; if(b>f.fullIsoTo) b=f.fullIsoTo;
+  const full=(a===f.fullIsoFrom&&b===f.fullIsoTo), prev=RANGE_FILTER;
+  RANGE_FILTER=full?{from:'',to:''}:{from:a,to:b};
+  if(!LAST_PARSED_LEGS.some(r=>!isExcludedRow(r)&&dayKeep(r))){ alert('ไม่พบข้อมูลในช่วงวันที่/ตัวเลือกวันที่เลือก กรุณาเลือกช่วงใหม่'); RANGE_FILTER=prev; updateDaySelUI(); return; }
+  __periodStats=null; applyPeriodMode(PERIOD_MODE,true); updateDaySelUI();
 }
 (function(){
   const box=document.getElementById('daySel'); if(box) box.querySelectorAll('.dsb').forEach(b=>b.addEventListener('click',()=>setDayFilter(b.dataset.d)));
+  ['rgFrom','rgTo'].forEach(id=>{ const e=document.getElementById(id); if(e) e.addEventListener('input',()=>{ const t=document.getElementById(id+'Th'); if(t) t.textContent=e.value?'พ.ศ. '+isoToThai(e.value):''; }); });
+  const ap=document.getElementById('rgApply'), rs=document.getElementById('rgReset'); if(ap) ap.addEventListener('click',()=>applyRange(false)); if(rs) rs.addEventListener('click',()=>applyRange(true));
   try{ if(localStorage.getItem('htDayFilter_v1')==='wd'){ DAY_FILTER='wd'; __periodStats=null; applyPeriodMode(PERIOD_MODE,true); } }catch(e){}
   updateDaySelUI();
+})();
+
+/* ===== ซ่อน/แสดงแถบควบคุม (จำสถานะไว้) ===== */
+(function(){
+  let hid=false; try{ hid=localStorage.getItem('htBarHidden_v1')==='1'; }catch(e){}
+  const btn=document.getElementById('barToggle');
+  function apply(){ document.body.classList.toggle('bar-hidden',hid); if(btn){ btn.textContent=hid?'▼ แสดงแถบควบคุม':'▲ ซ่อนแถบควบคุม'; btn.setAttribute('aria-expanded',String(!hid)); } }
+  if(btn) btn.addEventListener('click',()=>{ hid=!hid; try{ localStorage.setItem('htBarHidden_v1',hid?'1':'0'); }catch(e){} apply(); });
+  apply();
 })();
 </script>
 </body>
